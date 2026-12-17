@@ -9,7 +9,7 @@ carrito, el servidor crea un pedido y la venta se cierra **manualmente por Whats
 Bre-B, verificado por el dueño). Producto restringido a mayores de 18 años.
 
 Repositorio privado `nebluavape/neblua_page` (ramas `main` y `dev`; se trabaja en `dev`). La tienda vive en el
-Netlify del negocio, conectado a `main` (ADR-040). **Punto de partida para retomar: `docs/OPERACION.md`.** No
+Netlify del negocio (`nebluavape.netlify.app`, plan gratis), conectado a `main` (ADR-040). **Punto de partida para retomar: `docs/OPERACION.md`.** No
 afirmar que la tienda acepta pedidos reales sin comprobarlo en el sitio publicado.
 
 ## Stack
