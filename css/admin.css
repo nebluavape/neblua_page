@@ -779,8 +779,7 @@ summary {
   cursor: pointer;
 }
 .previa,
-.errores,
-.resultado {
+.errores {
   padding-left: 18px;
   font-size: 13px;
 }

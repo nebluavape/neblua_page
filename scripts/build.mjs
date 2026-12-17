@@ -10,8 +10,7 @@ import { setTimeout, clearTimeout } from 'node:timers';
 export const PUBLICOS = ['admin.html', 'css', 'js', 'assets'];
 export const FUENTES = ['paginas', 'parciales'];
 
-// Página fuente → ruta publicada. Las páginas que empiezan con "_" son de muestra: no van en RUTAS y solo se
-// publican en desarrollo (construir con { muestras: true }) en dist/_muestras/<nombre>.html.
+// Página fuente → ruta publicada.
 export const RUTAS = {
   'inicio.html': 'index.html',
   'catalogo.html': 'catalogo/index.html',
@@ -23,9 +22,6 @@ export const RUTAS = {
   'condiciones.html': 'condiciones/index.html',
   '404.html': '404.html',
 };
-
-// Carpeta de dist/ con las páginas de muestra (solo desarrollo).
-export const CARPETA_MUESTRAS = '_muestras';
 
 // /producto/<slug> sirve siempre la misma página; el JS resuelve el producto por el slug.
 // Las páginas sin barra final se sirven directo (200!): sin esto Netlify responde 301 a /catalogo/ en cada clic.
@@ -55,13 +51,7 @@ function leerParciales(raiz) {
   return parciales;
 }
 
-// `muestras: true` (solo `npm run dev`) publica también las páginas de muestra; producción nunca las publica.
-export function construir(
-  raiz = process.cwd(),
-  destino = join(raiz, 'dist'),
-  env = process.env,
-  { muestras = false } = {},
-) {
+export function construir(raiz = process.cwd(), destino = join(raiz, 'dist'), env = process.env) {
   for (const p of [...PUBLICOS, ...FUENTES]) if (!existsSync(join(raiz, p))) throw Error(`Falta ${p} para el build.`);
   rmSync(destino, { recursive: true, force: true });
   mkdirSync(destino, { recursive: true });
@@ -83,27 +73,19 @@ export function construir(
     mkdirSync(dirname(join(destino, ruta)), { recursive: true });
     writeFileSync(join(destino, ruta), ensamblar(html, parciales, fuente));
   }
-  if (muestras) {
-    const paginasMuestra = readdirSync(join(raiz, 'paginas')).filter((f) => f.startsWith('_') && f.endsWith('.html'));
-    if (paginasMuestra.length) mkdirSync(join(destino, CARPETA_MUESTRAS), { recursive: true });
-    for (const fuente of paginasMuestra) {
-      const html = readFileSync(join(raiz, 'paginas', fuente), 'utf8');
-      writeFileSync(join(destino, CARPETA_MUESTRAS, fuente), ensamblar(html, parciales, fuente));
-    }
-  }
   writeFileSync(join(destino, '_redirects'), REDIRECCIONES);
   if (env.NEBLUA_NOINDEX === 'true') writeFileSync(join(destino, '_headers'), SIN_INDEXAR);
   return destino;
 }
 
 // Modo desarrollo: vuelve a construir cuando cambia una carpeta de la tienda (sin dependencias).
-export function vigilar(raiz = process.cwd(), opciones = { muestras: true }) {
+export function vigilar(raiz = process.cwd()) {
   let espera;
   const reconstruir = () => {
     clearTimeout(espera);
     espera = setTimeout(() => {
       try {
-        construir(raiz, join(raiz, 'dist'), process.env, opciones);
+        construir(raiz, join(raiz, 'dist'), process.env);
         console.log('dist reconstruido');
       } catch (e) {
         console.error('build:', e.message);
@@ -114,8 +96,6 @@ export function vigilar(raiz = process.cwd(), opciones = { muestras: true }) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  // --vigilar es modo desarrollo: incluye las páginas de muestra. `npm run build` (producción) nunca.
-  const desarrollo = process.argv.includes('--vigilar');
-  console.log('dist listo:', construir(process.cwd(), undefined, process.env, { muestras: desarrollo }));
-  if (desarrollo) vigilar();
+  console.log('dist listo:', construir());
+  if (process.argv.includes('--vigilar')) vigilar();
 }

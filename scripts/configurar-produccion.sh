@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 # Configura las variables de entorno del sitio de producción de NEBLUA VAPE en Netlify (contexto production).
-# Uso:  bash scripts/configurar-produccion.sh                 → producción (aesthetic-muffin-79a834, ADR-038)
-#       bash scripts/configurar-produccion.sh --site <ID>     → otro sitio (p. ej. neblua-staging para probar)
+# Uso:  bash scripts/configurar-produccion.sh --site <SITE_ID>   (el Site ID está en docs/OPERACION.md §0)
 #
-# Seguridad (CLAUDE.md, ADR-038):
+# Seguridad (CLAUDE.md, ADR-038 y ADR-040):
 # - Este archivo no contiene secretos. Los valores se escriben a mano, sin eco (read -rs), y nunca se imprimen.
 # - NEBLUA_SESSION_SECRET se genera aquí con crypto (32 bytes hex) y no se muestra. Cambiarlo cierra las sesiones
 #   abiertas del panel.
@@ -14,11 +13,8 @@
 set -euo pipefail
 set +x # nunca trazar: los valores irían a la salida
 
-PRODUCCION='fbc637d6-6eae-4123-9a6c-32e3ee377f9e' # aesthetic-muffin-79a834 (cambia tras la mudanza, docs/MUDANZA.md)
-STAGING='f7cb49dd-cfe5-4b69-9a64-498cd92d6992'    # neblua-staging: el único que admite llaves de prueba
-SITIO="$PRODUCCION"
-if [[ "${1:-}" == '--site' && -n "${2:-}" ]]; then SITIO="$2"; elif [[ $# -gt 0 ]]; then
-  echo 'Uso: bash scripts/configurar-produccion.sh [--site <ID>]' >&2
+if [[ $# -eq 2 && "$1" == '--site' && -n "$2" ]]; then SITIO="$2"; else
+  echo 'Uso: bash scripts/configurar-produccion.sh --site <SITE_ID>' >&2
   exit 2
 fi
 CONTEXTO='production'
@@ -39,7 +35,6 @@ NOMBRE="$("${NETLIFY[@]}" api getSite --data "{\"site_id\":\"$SITIO\"}" 2>/dev/n
   node -e 'let t="";process.stdin.on("data",d=>t+=d).on("end",()=>{try{process.stdout.write(JSON.parse(t).name||"")}catch{}})')" || true
 [[ -n "$NOMBRE" ]] || fallar "el sitio $SITIO no existe o tu cuenta no tiene acceso."
 echo "Sitio: $NOMBRE ($SITIO) · contexto: $CONTEXTO"
-if [[ "$SITIO" == "$STAGING" ]]; then echo 'Aviso: es STAGING (prueba).'; elif [[ "$SITIO" != "$PRODUCCION" ]]; then echo 'Aviso: no es aesthetic-muffin (¿el sitio nuevo de la mudanza?).'; fi
 read -r -p "Escribe el nombre del sitio para confirmar: " CONFIRMA
 [[ "$CONFIRMA" == "$NOMBRE" ]] || fallar 'el nombre no coincide; no se tocó nada.'
 
@@ -68,18 +63,18 @@ while true; do
 done
 CLAVE_LEIDA=''; unset CLAVE_LEIDA
 
-# Turnstile: fuera de staging se rechazan las llaves de prueba de Cloudflare (empiezan por 1x, 2x o 3x).
+# Turnstile: se rechazan las llaves de prueba de Cloudflare (empiezan por 1x, 2x o 3x).
 es_de_prueba() { [[ "$1" =~ ^[123]x0000 ]]; }
 while true; do
   read -rs -p 'Turnstile: site key: ' TS_LLAVE; echo
   [[ -n "$TS_LLAVE" ]] || { echo '  Vacía. Otra vez.'; continue; }
-  if [[ "$SITIO" != "$STAGING" ]] && es_de_prueba "$TS_LLAVE"; then echo '  Es una llave de PRUEBA; aquí va la real.'; continue; fi
+  if es_de_prueba "$TS_LLAVE"; then echo '  Es una llave de PRUEBA; aquí va la real.'; continue; fi
   break
 done
 while true; do
   read -rs -p 'Turnstile: secret key: ' TS_SECRETO; echo
   [[ -n "$TS_SECRETO" ]] || { echo '  Vacía. Otra vez.'; continue; }
-  if [[ "$SITIO" != "$STAGING" ]] && es_de_prueba "$TS_SECRETO"; then echo '  Es un secreto de PRUEBA; aquí va el real.'; continue; fi
+  if es_de_prueba "$TS_SECRETO"; then echo '  Es un secreto de PRUEBA; aquí va el real.'; continue; fi
   break
 done
 
@@ -124,7 +119,7 @@ nombres() {
 PRESENTES="$(nombres)" || fallar 'no se pudo leer la lista de variables.'
 for v in NEBLUA_NOINDEX NEBLUA_PEDIDOS_POR_HORA; do
   if grep -qx "$v" <<<"$PRESENTES"; then
-    read -r -p "$v existe en $CONTEXTO y no debería (ADR-030/038). ¿Borrarla de ese contexto? (si/no): " CONFIRMA
+    read -r -p "$v existe en $CONTEXTO y no debería (ADR-030). ¿Borrarla de ese contexto? (si/no): " CONFIRMA
     if [[ "$CONFIRMA" == 'si' ]]; then
       "${NETLIFY[@]}" env:unset "$v" --context "$CONTEXTO" --site "$SITIO" --force >/dev/null 2>&1 &&
         echo "  ✓ $v borrada de $CONTEXTO" || echo "  ✗ No se pudo borrar $v; hazlo en la interfaz de Netlify."

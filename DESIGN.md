@@ -1,6 +1,6 @@
 # DESIGN.md — NEBLUA VAPE (Fase 2)
 
-Sistema visual y de movimiento de la tienda pública. Es la fuente de verdad para las tareas de la Fase 2 (`docs/SPEC-FASE-2.md`). Producto y reglas de negocio: `PRODUCT.md` y `CLAUDE.md`. Prototipo de referencia del hero: **`docs/prototipos/hero-b.html`** (capturas `hero-b-*` en `docs/prototipos/capturas/`); la opción A se descartó y su prototipo queda solo en el historial de git.
+Sistema visual y de movimiento de la tienda pública: la fuente de verdad para cualquier cambio visual. Producto y reglas de negocio: `PRODUCT.md` y `CLAUDE.md`. La referencia visual del hero es el inicio publicado.
 
 Estado: **aprobado por el dueño el 2026-10-30** (Etapa A). Decisiones: fuente B (§3.1), wordmark tipográfico provisional, destacados por orden del catálogo con stock. El WhatsApp flotante se agregó el 2026-11-08 (ADR-031). La rotación del hero, el video de neblina y Compra 5+ con scroll se agregaron el 2026-11-08 (ADR-032). La pausa del hero cambió el 2026-11-10 (ADR-034) y ese día el logo oficial y el nombre NEBLUA VAPE reemplazaron el wordmark provisional (ADR-035).
 
@@ -76,7 +76,7 @@ Las fotos son WebP 900×900 con alfa, 22–38 KB, recortadas de `fotos-trabajo/o
 | Titulares (`display-*`) y precios                 | **Chakra Petch**, en mayúsculas | 600 / 700             |
 | Todo lo demás (texto, botones, campos, metadatos) | **DM Sans**                     | 400 / 500 / 600 / 700 |
 
-Prototipo de referencia: `docs/prototipos/hero-b.html`. La opción A (Big Shoulders Display) se descartó; su prototipo se retiró del repo y queda en el historial de git (commit `9b5432e`).
+La opción A (Big Shoulders Display) se descartó; el hero publicado sigue la opción B.
 
 Chakra Petch tiene una geometría cuadrada que puede leerse como gamer o juvenil. Para compensarlo (riesgo legal, `PRODUCT.md`):
 

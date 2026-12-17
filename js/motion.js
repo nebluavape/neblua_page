@@ -82,7 +82,7 @@ let promesaScroll;
 const cargarScrollTrigger = () => (promesaScroll ??= import('gsap/ScrollTrigger').then((m) => m.ScrollTrigger));
 
 // ---------------------------------------------------------------------------------------------------------------
-// Hero (§6.4), portado de docs/prototipos/hero.js sin cambiar tiempos ni curvas.
+// Hero (§6.4): tiempos y curvas del prototipo B aprobado.
 
 /**
  * Entrada coreografiada del hero. `raiz` contiene .capa, .titulo, .dispositivo, .piso y .pie.

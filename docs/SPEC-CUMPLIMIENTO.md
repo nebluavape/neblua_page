@@ -1,7 +1,7 @@
 # SPEC — Cumplimiento para abrir ventas
 
 Estado: **aprobado por Heiner el 2026-12-16** (ADR-039). S1 y S2 se programan ya; los datos de la §6 los carga el
-cliente en el panel cuando estén. Esto no reemplaza la revisión del abogado (pendiente 13 de `PENDIENTES-CLIENTE.md`).
+cliente en el panel cuando estén. Esto no reemplaza la revisión del abogado (`docs/OPERACION.md` §D).
 
 ## 1. Por qué
 
@@ -15,7 +15,7 @@ cliente en el panel cuando estén. Esto no reemplaza la revisión del abogado (p
 
 ## 2. Secciones
 
-Se hacen en orden: S1 y S2 comparten `site-config.mjs`, así que no van en paralelo. Flujo de trabajo: el vigente en `CLAUDE.md` (agy o director con subagentes).
+Se hacen en orden: S1 y S2 comparten `site-config.mjs`, así que no van en paralelo.
 
 ### S1 — Ficha técnica del producto (Res. 30838)
 

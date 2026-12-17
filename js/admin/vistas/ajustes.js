@@ -1,7 +1,7 @@
-// Ajustes (principal, ADR-009) y migración V25 → v31 con prueba (dryRun) obligatoria antes de ejecutar.
+// Ajustes (principal, ADR-009).
 import { get, post } from '../api.js';
 import { aviso, campo, conBoton, h, poner } from '../dom.js';
-import { ajustesDesdeFormulario, MARCADORES, nombreLinea, valoresAjustes } from '../logica.js';
+import { ajustesDesdeFormulario, MARCADORES, valoresAjustes } from '../logica.js';
 
 export async function render(c, ctx) {
   const d = await get('settings');
@@ -83,90 +83,5 @@ export async function render(c, ctx) {
       h('strong', {}, usuarios || 'Solo principal'),
       '. Para agregar o revocar usuarios, modifica NEBLUA_USERS_JSON en las variables privadas de Netlify.',
     ),
-    migracion(),
-  );
-}
-
-// ---------- Migración V25 ----------
-
-function migracion() {
-  const resultado = h('div', { 'aria-live': 'polite' });
-  const ejecutar = h('button', { class: 'danger', type: 'button', disabled: true }, 'Ejecutar migración');
-  const probar = h('button', { class: 'ghost', type: 'button' }, 'Probar (dryRun)');
-  probar.addEventListener('click', () =>
-    conBoton(probar, async () => {
-      const d = await post('migrateV25', { dryRun: true });
-      const m = d.migracion || {};
-      pintarResultado(resultado, m, 'Resultado de la prueba (no se escribió nada)');
-      // Ya migrada o sin datos V25: ejecutar no haría nada.
-      ejecutar.disabled = !!m.yaMigrado || m.hayDatosV25 === false;
-    }),
-  );
-  ejecutar.addEventListener('click', () => {
-    if (!confirm('¿Ejecutar la migración V25 → v31? Copia pedidos, inventario y ajustes sin borrar los datos de V25.'))
-      return;
-    conBoton(ejecutar, async () => {
-      const d = await post('migrateV25', { dryRun: false });
-      pintarResultado(resultado, d.migracion, 'Migración ejecutada');
-      ejecutar.disabled = true;
-      aviso('Migración ejecutada.');
-    });
-  });
-  return h(
-    'section',
-    { class: 'migracion' },
-    h('h3', { class: 'separado' }, 'Migración V25 → v31'),
-    h(
-      'p',
-      { class: 'muted' },
-      'Aditiva: nunca modifica ni borra los datos de V25. Primero prueba y revisa el resultado; luego ejecuta.',
-    ),
-    h('div', { class: 'actions' }, probar, ejecutar),
-    resultado,
-  );
-}
-
-function pintarResultado(caja, m = {}, titulo) {
-  const linea = (k, v) =>
-    v === undefined
-      ? null
-      : h('li', {}, h('strong', {}, k + ': '), typeof v === 'object' ? JSON.stringify(v) : String(v));
-  const fotos = Array.isArray(m.fotosBase64) ? m.fotosBase64 : [];
-  poner(
-    caja,
-    h('p', { class: 'notice' }, titulo),
-    h(
-      'ul',
-      { class: 'resultado' },
-      linea('Pedidos a migrar', m.pedidos),
-      linea('Por estado', m.porEstado),
-      linea('Omitidos', Array.isArray(m.omitidos) ? m.omitidos.length : m.omitidos),
-      linea('Sabores de inventario', m.inventario?.sabores),
-      linea('Ajustes en V25', m.ajustes),
-      linea('Hay datos V25', m.hayDatosV25 === undefined ? undefined : m.hayDatosV25 ? 'sí' : 'no'),
-      linea('Ya migrado antes', m.yaMigrado === undefined ? undefined : m.yaMigrado ? 'sí' : 'no'),
-      linea('Creados', m.creados),
-      linea('Existentes', m.existentes),
-      linea('Inventario copiado', m.inventarioCopiado),
-      linea('Ajustes copiados', m.ajustesCopiados),
-    ),
-    fotos.length
-      ? h(
-          'details',
-          {},
-          h('summary', {}, `Productos con foto en base64 para volver a subir (${fotos.length})`),
-          h(
-            'ul',
-            {},
-            fotos.map((x) =>
-              h(
-                'li',
-                {},
-                `${nombreLinea(x.marca, x.modelo)} (${x.catalogo === 'cards' ? 'Compra 5+' : 'catálogo'}): ${(x.campos || []).join(', ')}`,
-              ),
-            ),
-          ),
-        )
-      : null,
   );
 }

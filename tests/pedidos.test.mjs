@@ -1,4 +1,4 @@
-// Tests de la lógica de pedidos, inventario, expiración y migración con un almacén falso en memoria.
+// Tests de la lógica de pedidos, inventario, expiración con un almacén falso en memoria.
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { leerConEtag, actualizar } from '../netlify/functions/lib/blobs.mjs';
@@ -7,10 +7,9 @@ import { ALMACENES } from '../netlify/functions/lib/contexto.mjs';
 import { ajustar, leerInventario, reservar, liberar } from '../netlify/functions/lib/inventario.mjs';
 import { crearPedido, obtenerPedido, transicionar, vistaPedido } from '../netlify/functions/lib/pedidos.mjs';
 import { expirarVencidos, resolverAhora } from '../netlify/functions/lib/expiracion.mjs';
-import { migrarV25 } from '../netlify/functions/lib/migracion.mjs';
 import { estadoConfiguracion } from '../netlify/functions/lib/estado-config.mjs';
 import { resumenStock } from '../netlify/functions/lib/catalogo.mjs';
-import { guardarAjustes, leerAjustes } from '../netlify/functions/lib/ajustes.mjs';
+import { guardarAjustes } from '../netlify/functions/lib/ajustes.mjs';
 import { listarAuditoria } from '../netlify/functions/lib/auditoria.mjs';
 
 // ---------- Almacén falso con semántica real de onlyIfMatch / onlyIfNew ----------
@@ -455,97 +454,6 @@ describe('expiración', () => {
     assert.equal(resolverAhora(url, { NETLIFY_DEV: '1' }, real), real);
     assert.equal(resolverAhora(url, { NETLIFY_DEV: 'TRUE' }, real), real);
     assert.equal(resolverAhora(url.replace(/ahora=.*/, 'ahora=basura'), { NETLIFY_DEV: 'true' }, real), real);
-  });
-});
-
-// ---------- migración ----------
-describe('migración V25', () => {
-  const V25 = {
-    orders: [
-      {
-        id: '0f8fad5b-d9cb-469f-a165-70867728950e',
-        number: 'NV-260901-AAAAAA',
-        status: 'pago_en_revision',
-        customer: {
-          nombre: 'Ana',
-          telefono: '+57 300 000 0000',
-          ciudad: 'Buga',
-          direccion: 'Calle 9',
-          barrio: 'Centro',
-        },
-        items: [
-          {
-            id: 'mo',
-            brand: 'LOST MARY',
-            model: 'MO5000',
-            flavor: 'Gami',
-            mode: 'normal',
-            qty: 1,
-            price: 31000,
-            subtotal: 31000,
-            costAtSale: 20000,
-          },
-        ],
-        amount: 31000,
-        createdAt: '2026-09-01T10:00:00.000Z',
-        proofSubmittedAt: '2026-09-01T11:00:00.000Z',
-      },
-      { id: 'x', number: 'NV-260902-BBBBBB', status: 'preparando', customer: {}, items: [], amount: 0 },
-      { id: 'y', number: 'NV-260903-CCCCCC', status: 'entregado', customer: {}, items: [], amount: 0 },
-      { id: 'z', number: 'NV-260904-DDDDDD', status: 'cancelado', customer: {}, items: [], amount: 0 },
-    ],
-    inventory: { [k('mo', 'Gami')]: 7 },
-    settings: { paymentMode: 'nequi', nequiKey: 'LLAVE-DE-PRUEBA', shippingMessage: 'Mensaje de prueba' },
-  };
-  const conV25 = async () => {
-    const a = crearAlmacenes();
-    await a.store(ALMACENES.ordersV25).setJSON('state', V25);
-    await a.store(ALMACENES.siteConfig).setJSON('site-v23', {
-      catalog: [{ ...CATALOGO.catalog[0], photo: 'data:image/png;base64,AAAA' }],
-      cards: [{ ...CATALOGO.cards[0], photoBox: 'data:image/webp;base64,BBBB' }],
-    });
-    return a;
-  };
-
-  test('dryRun no escribe nada y lista números y fotos base64', async () => {
-    const a = await conV25();
-    const antes = a.escrituras();
-    const r = await migrarV25({ dryRun: true }, a.ctx);
-    assert.equal(a.escrituras(), antes);
-    assert.equal(r.pedidos, 4);
-    assert.deepEqual(r.numeros, ['NV-260901-AAAAAA', 'NV-260902-BBBBBB', 'NV-260903-CCCCCC', 'NV-260904-DDDDDD']);
-    assert.deepEqual(
-      r.fotosBase64.map((f) => [f.catalogo, f.id, f.campos]),
-      [
-        ['catalog', 'mo', ['photo']],
-        ['cards', 'os5', ['photoBox']],
-      ],
-    );
-  });
-
-  test('aplica el mapeo de estados, no toca V25 y es idempotente', async () => {
-    const a = await conV25();
-    const v25Antes = JSON.stringify(a.leer(ALMACENES.ordersV25, 'state'));
-    const r = await migrarV25({ dryRun: false }, a.ctx);
-    assert.equal(r.creados, 4);
-    const p1 = await obtenerPedido('NV-260901-AAAAAA', a.ctx);
-    assert.equal(p1.estado, 'pendiente_pago');
-    assert.equal(p1.stock, 'liberado');
-    assert.equal(p1.expiraEn, null);
-    assert.equal(p1.cliente.celular, '3000000000');
-    assert.equal(p1.comprobanteV25, '0f8fad5b-d9cb-469f-a165-70867728950e');
-    assert.equal((await obtenerPedido('NV-260902-BBBBBB', a.ctx)).estado, 'pago_confirmado');
-    assert.equal((await obtenerPedido('NV-260903-CCCCCC', a.ctx)).estado, 'entregado');
-    assert.equal((await obtenerPedido('NV-260904-DDDDDD', a.ctx)).estado, 'cancelado');
-    assert.equal((await leerInventario(a.ctx)).stock[k('mo', 'Gami')], 7);
-    assert.equal((await leerAjustes(a.ctx)).nequi.llave, 'LLAVE-DE-PRUEBA');
-    assert.equal(JSON.stringify(a.leer(ALMACENES.ordersV25, 'state')), v25Antes);
-    // Un pedido migrado pendiente no expira solo.
-    assert.deepEqual((await expirarVencidos(new Date('2099-01-01'), a.ctx)).expirados, []);
-    const escrituras = a.escrituras();
-    const r2 = await migrarV25({ dryRun: false }, a.ctx);
-    assert.equal(r2.yaMigrado, true);
-    assert.equal(a.escrituras(), escrituras);
   });
 });
 

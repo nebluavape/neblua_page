@@ -17,7 +17,6 @@ import {
   sumarReservadas,
   validarCargaStock,
 } from './lib/inventario.mjs';
-import { migrarV25 } from './lib/migracion.mjs';
 import {
   ESTADOS,
   ESTADOS_ENCARGADO,
@@ -349,10 +348,6 @@ export async function accion(action, d, r, actor, ctx = contexto()) {
     if (r !== 'principal') return fail('Solo el principal puede cambiar los ajustes.', 403);
     const res = await guardarAjustes(d.settings || {}, actor, ctx);
     return res.error ? res : { settings: res.ajustes };
-  }
-  if (action === 'migrateV25') {
-    if (r !== 'principal') return fail('No autorizado.', 403);
-    return { migracion: await migrarV25({ dryRun: d.dryRun !== false, actor }, ctx) };
   }
   if (action === 'expireNow') {
     if (r !== 'principal') return fail('No autorizado.', 403);

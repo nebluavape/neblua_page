@@ -1,7 +1,6 @@
 /* Componentes de la tienda (Fase 2, TASK-003): DESIGN.md §9 con la matriz de estados §8.
    Requiere css/base.css (tokens). Solo tokens de color; sin backdrop-filter, sin glifos ni flechas decorativas.
-   Hover y presión son CSS (§6.3): color 160 ms y scale en :active 120 ms. El resto del movimiento lo hace js/motion.js.
-   [data-muestra~="hover|foco|activo"] fuerza un estado solo para la página de muestra (paginas/_componentes.html). */
+   Hover y presión son CSS (§6.3): color 160 ms y scale en :active 120 ms. El resto del movimiento lo hace js/motion.js. */
 
 /* Un componente con display propio sigue respetando el atributo hidden */
 .boton[hidden],
@@ -13,12 +12,6 @@
 .contador[hidden],
 .interruptor-foto[hidden] {
   display: none;
-}
-
-/* Foco forzado de la muestra: el mismo anillo que :focus-visible de base.css */
-[data-muestra~='foco'] {
-  outline: 2px solid var(--hielo);
-  outline-offset: 3px;
 }
 
 /* Íconos (js/tienda/iconos.js) */
@@ -53,8 +46,7 @@
     opacity 160ms ease,
     transform 120ms ease;
 }
-.boton:active,
-.boton[data-muestra~='activo'] {
+.boton:active {
   transform: scale(0.97);
 }
 
@@ -62,8 +54,7 @@
   background: var(--hielo);
   color: var(--sobre-hielo);
 }
-.boton-primario:hover,
-.boton-primario[data-muestra~='hover'] {
+.boton-primario:hover {
   background: var(--hielo-hover);
 }
 
@@ -71,8 +62,7 @@
   border-color: var(--borde-control);
   color: var(--texto);
 }
-.boton-secundario:hover,
-.boton-secundario[data-muestra~='hover'] {
+.boton-secundario:hover {
   border-color: var(--texto-2);
   background: color-mix(in oklab, var(--texto) 6%, transparent);
 }
@@ -82,8 +72,7 @@
   background: var(--whatsapp);
   color: var(--sobre-hielo);
 }
-.boton-whatsapp:hover,
-.boton-whatsapp[data-muestra~='hover'] {
+.boton-whatsapp:hover {
   background: color-mix(in oklab, var(--whatsapp) 90%, var(--texto));
 }
 /* Variante protagonista de la confirmación del pedido: ancho completo, 56 px */
@@ -100,12 +89,10 @@
   padding: 0;
   border-color: var(--borde-control);
 }
-.boton-icono:hover,
-.boton-icono[data-muestra~='hover'] {
+.boton-icono:hover {
   background: var(--noche-700);
 }
-.boton-icono:active,
-.boton-icono[data-muestra~='activo'] {
+.boton-icono:active {
   transform: scale(0.94);
 }
 
@@ -182,8 +169,7 @@
   text-underline-offset: 3px;
   transition: color 160ms ease;
 }
-.enlace:hover,
-.enlace[data-muestra~='hover'] {
+.enlace:hover {
   color: var(--hielo);
 }
 .enlace .icono {
@@ -227,12 +213,10 @@
   color: var(--texto-3);
   opacity: 1;
 }
-.campo :is(input, select, textarea):hover,
-.campo :is(input, select, textarea)[data-muestra~='hover'] {
+.campo :is(input, select, textarea):hover {
   border-color: var(--texto-2);
 }
-.campo :is(input, select, textarea):focus-visible,
-.campo :is(input, select, textarea)[data-muestra~='foco'] {
+.campo :is(input, select, textarea):focus-visible {
   border-color: var(--hielo);
 }
 .campo :is(input, select, textarea):disabled {
@@ -284,8 +268,7 @@
     border-color 160ms ease,
     color 160ms ease;
 }
-.chip:hover,
-.chip[data-muestra~='hover'] {
+.chip:hover {
   border-color: var(--texto-2);
 }
 .chip[aria-pressed='true'] {
@@ -341,8 +324,7 @@
     opacity 160ms ease,
     transform 120ms ease;
 }
-.stepper-boton:hover,
-.stepper-boton[data-muestra~='hover'] {
+.stepper-boton:hover {
   background: var(--noche-700);
 }
 .stepper-boton:active {
@@ -388,8 +370,7 @@
     background-color 160ms ease,
     color 160ms ease;
 }
-.interruptor-foto button:hover,
-.interruptor-foto button[data-muestra~='hover'] {
+.interruptor-foto button:hover {
   color: var(--texto);
 }
 .interruptor-foto button[aria-pressed='true'] {
@@ -440,12 +421,10 @@
   pointer-events: none;
   transition: opacity 160ms ease;
 }
-.tarjeta-producto:hover,
-.tarjeta-producto[data-muestra~='hover'] {
+.tarjeta-producto:hover {
   background: var(--noche-700);
 }
-.tarjeta-producto:hover::before,
-.tarjeta-producto[data-muestra~='hover']::before {
+.tarjeta-producto:hover::before {
   opacity: 1;
 }
 /* Tarjeta seleccionada: borde de 1 px con el glow del producto */
@@ -753,9 +732,7 @@
   }
   .boton:active,
   .boton-icono:active,
-  .stepper-boton:active,
-  .boton[data-muestra~='activo'],
-  .boton-icono[data-muestra~='activo'] {
+  .stepper-boton:active {
     transform: none;
   }
   /* El spinner sigue indicando que algo carga, más lento */

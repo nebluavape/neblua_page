@@ -1,5 +1,5 @@
-/* Página de inicio (Fase 2, TASK-005): DESIGN.md §7 (neblina), §9 y §12.1. Hero portado de
-   docs/prototipos/hero-b.html + hero.css (valores de B) sin los controles del prototipo. Solo tokens de color. */
+/* Página de inicio (Fase 2, TASK-005): DESIGN.md §7 (neblina), §9 y §12.1. Hero con los
+   valores del prototipo B aprobado, sin sus controles. Solo tokens de color. */
 
 /* Glow del producto por defecto del HTML (mo, DESIGN.md §2.2); JS lo cambia en línea si el destacado es otro. */
 :root {
