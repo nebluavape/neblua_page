@@ -14,6 +14,10 @@ retomar el proyecto. Actualizado: 2026-12-16 (ADR-040).
 | Pruebas        | Solo en local (`npm run dev`, `npm test`, `npm run test:e2e`). No hay sitio de staging                               |
 | Acceso técnico | Heiner es colaborador del repo. Netlify es plan gratis: solo entra el dueño de la cuenta                             |
 
+**Pushes como `nebluavape`:** el plan gratis de Netlify solo despliega pushes de un contribuidor en repos privados.
+Todo push a GitHub se hace con la cuenta `nebluavape` (token de acceso con permiso de _Contents_ sobre
+`neblua_page`); un push desde otra cuenta falla con "Deploys failed for an unrecognized Git contributor".
+
 **Nunca se prueba en el sitio real ni en sus deploy previews:** los Blobs son de todo el sitio, y un preview
 escribiría en los pedidos reales. Por eso los previews están apagados (A1).
 
