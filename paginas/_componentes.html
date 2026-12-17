@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <!-- Página de muestra (TASK-003): solo desarrollo, en /_muestras/_componentes.html. No carga tienda.css a
+         propósito (por eso no usa el parcial "cabeza"); copia sus metas, precargas de fuentes y el importmap. -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#050b14" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Componentes · NEBLUA VAPE (muestra)</title>
+    <link rel="preload" href="/assets/fuentes/chakra-petch-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fuentes/dm-sans-variable-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/componentes.css" />
+    <link rel="preload" as="script" href="/js/vendor/gsap-3.15.0/gsap.min.js" />
+    <link rel="modulepreload" href="/js/vendor/gsap.js" />
+    <script type="importmap">
+      {
+        "imports": {
+          "gsap": "/js/vendor/gsap.js",
+          "gsap/SplitText": "/js/vendor/gsap-split-text.js",
+          "gsap/Flip": "/js/vendor/gsap-flip.js",
+          "gsap/ScrollTrigger": "/js/vendor/gsap-scroll-trigger.js"
+        }
+      }
+    </script>
+    <!-- Maquetación de la muestra (no es parte de los componentes) -->
+    <style>
+      .muestra {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: var(--e-7) clamp(16px, 4vw, 40px) var(--e-9);
+      }
+      .muestra > header p {
+        max-width: 65ch;
+        color: var(--texto-2);
+      }
+      .muestra section {
+        margin-top: var(--e-8);
+      }
+      .muestra h2 {
+        margin-bottom: var(--e-4);
+      }
+      .muestra h3 {
+        margin: var(--e-6) 0 var(--e-3);
+        font-size: 1rem;
+        font-weight: 600;
+      }
+      .fila {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: var(--e-5);
+      }
+      .estado {
+        display: grid;
+        justify-items: start;
+        gap: var(--e-2);
+        margin: 0;
+      }
+      .estado > figcaption {
+        font-size: 0.875rem;
+        color: var(--texto-2);
+      }
+      .rejilla {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: var(--e-5);
+      }
+      .rejilla-campos {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: var(--e-5);
+      }
+      .iconos {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+        gap: var(--e-4);
+      }
+      .iconos figure {
+        display: grid;
+        justify-items: center;
+        gap: var(--e-2);
+        margin: 0;
+        padding: var(--e-4) var(--e-2);
+        border: 1px solid var(--linea);
+        border-radius: var(--radio-m);
+        font-size: 0.875rem;
+        color: var(--texto-2);
+      }
+      .iconos .icono {
+        width: 24px;
+        height: 24px;
+        color: var(--texto);
+      }
+      .carrito-muestra {
+        position: relative;
+      }
+      .producto-cruzado {
+        max-width: 320px;
+      }
+      .producto-cruzado img {
+        width: 100%;
+        height: auto;
+      }
+      .apilado {
+        display: grid;
+        gap: var(--e-3);
+        max-width: 560px;
+      }
+      @media (max-width: 420px) {
+        .rejilla {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: var(--e-3);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="muestra">
+      <header>
+        <h1 class="display-l">Componentes</h1>
+        <p>
+          Muestra de <code>css/componentes.css</code>, los íconos y <code>js/motion.js</code> en todos sus estados
+          (DESIGN.md §8 y §9). Los nombres, precios y sabores son <strong>datos de ejemplo</strong>, no el catálogo en
+          vivo. Los estados hover, foco y presión se fuerzan con <code>data-muestra</code>.
+        </p>
+        <p data-prueba="estado-movimiento">Movimiento reducido: <span id="estado-reducido">sin JS</span>.</p>
+      </header>
+
+      <section aria-labelledby="t-botones">
+        <h2 class="display-m" id="t-botones">Botones</h2>
+
+        <h3>Primario</h3>
+        <div class="fila">
+          <figure class="estado">
+            <button class="boton boton-primario" type="button">Agregar al carrito</button>
+            <figcaption>Default</figcaption>
+          </figure>
+          <figure class="estado">
+            <button class="boton boton-primario" type="button" data-muestra="hover">Agregar al carrito</button>
+            <figcaption>Hover</figcaption>
+          </figure>
+          <figure class="estado">
+            <button class="boton boton-primario" type="button" data-muestra="foco">Agregar al carrito</button>
+            <figcaption>Focus-visible</figcaption>
+          </figure>
+          <figure class="estado">
+            <button class="boton boton-primario" type="button" data-muestra="activo">Agregar al carrito</button>
+            <figcaption>Active</figcaption>
+          </figure>
+          <figure class="estado">
+            <button class="boton boton-primario" type="button" disabled>Agregar al carrito</button>
+            <figcaption>Disabled</figcaption>
+          </figure>
+          <figure class="estado">
+            <button class="boton boton-primario" type="button" aria-busy="true">Registrar mi pedido</button>
+            <figcaption>Cargando (aria-busy)</figcaption>
+          </figure>
+          <figure class="estado">
+            <button class="boton boton-primario" type="button" id="probar-cargando">Probar cargando</button>
+            <figcaption>Interactivo: 2 s cargando</figcaption>
+          </figure>
+        </div>
+
+        <h3>Secundario</h3>
+        <div class="fila">
+          <figure class="estado">
+            <button class="boton boton-secundario" type="button">Compra 5+ por mayor</button>
+            <figcaption>Default</figcaption>
+          </figure>
+          <figure class="estado">
+            <button class="boton boton-secundario" type="button" data-muestra="hover">Compra 5+ por mayor</button>
+            <figcaption>Hover</figcaption>
+          </figure>
+          <figure class="estado">
+            <button class="boton boton-secundario" type="button" data-muestra="foco">Compra 5+ por mayor</button>
+            <figcaption>Focus-visible</figcaption>
+          </figure>
+          <figure class="estado">
+            <button class="boton boton-secundario" type="button" data-muestra="activo">Compra 5+ por mayor</button>
+            <figcaption>Active</figcaption>
+          </figure>
+          <figure class="estado">
+            <button class="boton boton-secundario" type="button" disabled>Compra 5+ por mayor</button>
+            <figcaption>Disabled</figcaption>
+          </figure>
+          <figure class="estado">
+            <button class="boton boton-secundario" type="button" aria-busy="true">Reintentar</button>
+            <figcaption>Cargando</figcaption>
+          </figure>
+        </div>
+
+        <h3>WhatsApp (es un enlace; sin número se oculta y va un aviso)</h3>
+        <div class="fila">
+          <figure class="estado">
+            <a class="boton boton-whatsapp" href="#ejemplo" data-icono="whatsapp">Enviar mi pedido por WhatsApp</a>
+            <figcaption>Default</figcaption>
+          </figure>
+          <figure class="estado">
+            <a class="boton boton-whatsapp" href="#ejemplo" data-icono="whatsapp" data-muestra="hover"
+              >Enviar mi pedido por WhatsApp</a
+            >
+            <figcaption>Hover</figcaption>
+          </figure>
+          <figure class="estado">
+            <a class="boton boton-whatsapp" href="#ejemplo" data-icono="whatsapp" data-muestra="foco"
+              >Enviar mi pedido por WhatsApp</a
+            >
+            <figcaption>Focus-visible</figcaption>
+          </figure>
+          <figure class="estado">
+            <a class="boton boton-whatsapp" href="#ejemplo" data-icono="whatsapp" data-muestra="activo"
+              >Enviar mi pedido por WhatsApp</a
+            >
+            <figcaption>Active</figcaption>
+          </figure>
+          <figure class="estado">
+            <div class="aviso" data-tipo="aviso" data-icono="alerta">
+              <p>Ejemplo: no hay número de WhatsApp configurado. Escríbenos por Instagram.</p>
+            </div>
+            <figcaption>Disabled: botón oculto (hidden) y aviso</figcaption>
+          </figure>
+        </div>
+
+        <h3>Ícono (44 x 44)</h3>
+        <div class="fila">
+          <figure class="estado">
+            <button class="boton boton-icono" type="button" aria-label="Cerrar" data-icono="cerrar"></button>
+            <figcaption>Default</figcaption>
+          </figure>
+          <figure class="estado">
+            <button
+              class="boton boton-icono"
+              type="button"
+              aria-label="Cerrar"
+              data-icono="cerrar"
+              data-muestra="hover"
+            ></button>
+            <figcaption>Hover</figcaption>
+          </figure>
+          <figure class="estado">
+            <button
+              class="boton boton-icono"
+              type="button"
+              aria-label="Cerrar"
+              data-icono="cerrar"
+              data-muestra="foco"
+            ></button>
+            <figcaption>Focus-visible</figcaption>
+          </figure>
+          <figure class="estado">
+            <button
+              class="boton boton-icono"
+              type="button"
+              aria-label="Cerrar"
+              data-icono="cerrar"
+              data-muestra="activo"
+            ></button>
+            <figcaption>Active</figcaption>
+          </figure>
+          <figure class="estado">
+            <button
+              class="boton boton-icono"
+              type="button"
+              aria-label="Quitar uno"
+              data-icono="menos"
+              disabled
+            ></button>
+            <figcaption>Disabled</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-enlaces">
+        <h2 class="display-m" id="t-enlaces">Enlace de texto</h2>
+        <div class="fila">
+          <figure class="estado">
+            <a class="enlace" href="#ejemplo">Seguir viendo productos</a>
+            <figcaption>Default</figcaption>
+          </figure>
+          <figure class="estado">
+            <a class="enlace" href="#ejemplo" data-muestra="hover">Seguir viendo productos</a>
+            <figcaption>Hover</figcaption>
+          </figure>
+          <figure class="estado">
+            <a class="enlace" href="#ejemplo" data-muestra="foco">Seguir viendo productos</a>
+            <figcaption>Focus-visible</figcaption>
+          </figure>
+          <figure class="estado">
+            <a class="enlace" href="#ejemplo" data-icono="atras">Catálogo</a>
+            <figcaption>Volver (único uso de la flecha)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-campos">
+        <h2 class="display-m" id="t-campos">Campos</h2>
+        <div class="rejilla-campos">
+          <div class="campo">
+            <label for="c-default">Nombre</label>
+            <input id="c-default" name="nombre" autocomplete="off" placeholder="Ejemplo: Ana Gómez" />
+            <p class="campo-ayuda">Default</p>
+          </div>
+          <div class="campo">
+            <label for="c-hover">Ciudad</label>
+            <input id="c-hover" autocomplete="off" value="Guacarí" data-muestra="hover" />
+            <p class="campo-ayuda">Hover</p>
+          </div>
+          <div class="campo">
+            <label for="c-foco">Dirección</label>
+            <input id="c-foco" autocomplete="off" value="Calle 1 # 2-3 (ejemplo)" data-muestra="foco" />
+            <p class="campo-ayuda">Focus-visible</p>
+          </div>
+          <div class="campo">
+            <label for="c-disabled">Barrio o indicaciones (opcional)</label>
+            <input id="c-disabled" autocomplete="off" value="No editable" disabled />
+            <p class="campo-ayuda">Disabled</p>
+          </div>
+          <div class="campo">
+            <label for="c-error">Celular</label>
+            <input
+              id="c-error"
+              inputmode="numeric"
+              autocomplete="off"
+              value="300000"
+              aria-invalid="true"
+              aria-describedby="c-error-msg"
+            />
+            <p class="campo-error" id="c-error-msg" data-icono="alerta">
+              El celular debe tener 10 dígitos y empezar por 3.
+            </p>
+          </div>
+          <div class="campo">
+            <label for="c-texto">Indicaciones</label>
+            <textarea id="c-texto" placeholder="Ejemplo: casa de rejas negras"></textarea>
+            <p class="campo-ayuda">Área de texto</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-chips">
+        <h2 class="display-m" id="t-chips">Chips de sabor y filtro</h2>
+        <div class="fila" role="group" aria-label="Sabor (ejemplo)">
+          <figure class="estado">
+            <button class="chip" type="button" aria-pressed="false">Mary Dream</button>
+            <figcaption>Default</figcaption>
+          </figure>
+          <figure class="estado">
+            <button class="chip" type="button" aria-pressed="false" data-muestra="hover">Blue Razz Ice</button>
+            <figcaption>Hover</figcaption>
+          </figure>
+          <figure class="estado">
+            <button class="chip" type="button" aria-pressed="false" data-muestra="foco">Watermelon Ice</button>
+            <figcaption>Focus-visible</figcaption>
+          </figure>
+          <figure class="estado">
+            <button class="chip" type="button" aria-pressed="true">Strawberry Kiwi</button>
+            <figcaption>Seleccionado</figcaption>
+          </figure>
+          <figure class="estado">
+            <button class="chip" type="button" aria-pressed="false">
+              Mexican Mango <span class="chip-nota">Quedan 2</span>
+            </button>
+            <figcaption>Stock bajo</figcaption>
+          </figure>
+          <figure class="estado">
+            <button class="chip" type="button" aria-pressed="true">
+              Mexican Mango <span class="chip-nota">Quedan 2</span>
+            </button>
+            <figcaption>Stock bajo seleccionado</figcaption>
+          </figure>
+          <figure class="estado">
+            <button class="chip" type="button" aria-pressed="false" aria-disabled="true">
+              Strawberry Mango <span class="chip-nota">Agotado</span>
+            </button>
+            <figcaption>Disabled (agotado)</figcaption>
+          </figure>
+        </div>
+        <h3>Interactivo</h3>
+        <div class="fila" role="group" aria-label="Marca (ejemplo)" id="chips-filtro">
+          <button class="chip" type="button" aria-pressed="true">Todas</button>
+          <button class="chip" type="button" aria-pressed="false">Lost Mary</button>
+          <button class="chip" type="button" aria-pressed="false">Space Max</button>
+          <button class="chip" type="button" aria-pressed="false" aria-disabled="true">
+            Bang <span class="chip-nota">Agotado</span>
+          </button>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-stepper">
+        <h2 class="display-m" id="t-stepper">Stepper</h2>
+        <div class="fila">
+          <figure class="estado">
+            <div class="stepper" role="group" aria-label="Cantidad">
+              <button class="stepper-boton" type="button" aria-label="Quitar uno" data-icono="menos"></button>
+              <output class="stepper-valor" aria-live="polite">2</output>
+              <button class="stepper-boton" type="button" aria-label="Agregar uno" data-icono="mas"></button>
+            </div>
+            <figcaption>Default</figcaption>
+          </figure>
+          <figure class="estado">
+            <div class="stepper" role="group" aria-label="Cantidad">
+              <button
+                class="stepper-boton"
+                type="button"
+                aria-label="Quitar uno"
+                data-icono="menos"
+                data-muestra="hover"
+              ></button>
+              <output class="stepper-valor">2</output>
+              <button
+                class="stepper-boton"
+                type="button"
+                aria-label="Agregar uno"
+                data-icono="mas"
+                data-muestra="foco"
+              ></button>
+            </div>
+            <figcaption>Hover en menos, foco en más</figcaption>
+          </figure>
+          <figure class="estado">
+            <div class="stepper" role="group" aria-label="Cantidad">
+              <button class="stepper-boton" type="button" aria-label="Quitar uno" data-icono="menos" disabled></button>
+              <output class="stepper-valor">1</output>
+              <button class="stepper-boton" type="button" aria-label="Agregar uno" data-icono="mas"></button>
+            </div>
+            <figcaption>Mínimo: menos deshabilitado</figcaption>
+          </figure>
+          <figure class="estado">
+            <div>
+              <div class="stepper" role="group" aria-label="Cantidad" aria-describedby="limite-max">
+                <button class="stepper-boton" type="button" aria-label="Quitar uno" data-icono="menos"></button>
+                <output class="stepper-valor">10</output>
+                <button class="stepper-boton" type="button" aria-label="Agregar uno" data-icono="mas" disabled></button>
+              </div>
+              <p class="stepper-limite" id="limite-max">Máximo 10 por sabor</p>
+            </div>
+            <figcaption>Máximo: más deshabilitado y texto</figcaption>
+          </figure>
+          <figure class="estado">
+            <div>
+              <div class="stepper" role="group" aria-label="Cantidad" id="stepper-vivo">
+                <button class="stepper-boton" type="button" aria-label="Quitar uno" data-icono="menos"></button>
+                <output class="stepper-valor" aria-live="polite">1</output>
+                <button class="stepper-boton" type="button" aria-label="Agregar uno" data-icono="mas"></button>
+              </div>
+              <p class="stepper-limite" hidden>Máximo 10 por sabor</p>
+            </div>
+            <figcaption>Interactivo (1 a 10)</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-tarjetas">
+        <h2 class="display-m" id="t-tarjetas">Tarjeta de producto</h2>
+        <div class="rejilla">
+          <article class="tarjeta-producto" data-producto="os">
+            <img
+              class="tarjeta-foto"
+              src="/assets/productos/lost-mary-os5000.webp"
+              width="900"
+              height="900"
+              alt="Vapeador LOST MARY OS5000"
+            />
+            <p class="tarjeta-marca">LOST MARY · 5.000 puffs</p>
+            <h3 class="tarjeta-nombre display-s"><a href="#ejemplo">OS5000</a></h3>
+            <p class="tarjeta-precio precio">$31.000</p>
+            <p class="tarjeta-mayor">Desde $25.000 por mayor (ejemplo)</p>
+          </article>
+          <article class="tarjeta-producto" data-producto="eb" data-muestra="hover">
+            <img
+              class="tarjeta-foto"
+              src="/assets/productos/ebcreate-bc-pro-2026-40000.webp"
+              width="900"
+              height="900"
+              alt="Vapeador EBCREATE BC PRO 2026"
+            />
+            <p class="tarjeta-marca">EBCREATE · 40.000 puffs (hover)</p>
+            <h3 class="tarjeta-nombre display-s"><a href="#ejemplo">BC PRO 2026</a></h3>
+            <p class="tarjeta-precio precio">$45.000</p>
+          </article>
+          <article class="tarjeta-producto" data-producto="space" data-activa="true">
+            <img
+              class="tarjeta-foto"
+              src="/assets/productos/space-max-bx8000-nova.webp"
+              width="900"
+              height="900"
+              alt="Vapeador SPACE MAX BX8000 NOVA"
+            />
+            <p class="tarjeta-marca">SPACE MAX · 8.000 puffs (activa)</p>
+            <h3 class="tarjeta-nombre display-s"><a href="#ejemplo" data-muestra="foco">BX8000 NOVA</a></h3>
+            <p class="tarjeta-precio precio">$25.000</p>
+          </article>
+          <article class="tarjeta-producto" data-producto="bang" data-agotado="true">
+            <img
+              class="tarjeta-foto"
+              src="/assets/productos/bang-leader-32000.webp"
+              width="900"
+              height="900"
+              alt="Vapeador BANG LEADER 32000"
+            />
+            <p class="tarjeta-marca">BANG · 32.000 puffs</p>
+            <h3 class="tarjeta-nombre display-s"><a href="#ejemplo">LEADER 32000</a></h3>
+            <p class="tarjeta-precio precio">$40.000</p>
+            <p class="tarjeta-agotado">Agotado</p>
+            <button class="boton boton-primario" type="button" disabled>Agregar</button>
+          </article>
+          <article class="tarjeta-producto" aria-busy="true" aria-label="Cargando producto">
+            <span class="esqueleto esqueleto-foto"></span>
+            <span class="esqueleto esqueleto-linea" style="width: 50%"></span>
+            <span class="esqueleto esqueleto-titulo"></span>
+            <span class="esqueleto esqueleto-linea" style="width: 35%"></span>
+          </article>
+        </div>
+        <p class="pequeno">De izquierda a derecha: default, hover, activa con foco en el nombre, agotado, cargando.</p>
+      </section>
+
+      <section aria-labelledby="t-ficha">
+        <h2 class="display-m" id="t-ficha">Ficha destacada</h2>
+        <article class="ficha" aria-label="Producto destacado (ejemplo)">
+          <p class="ficha-marca">EBCREATE · 40K puffs</p>
+          <h3 class="ficha-nombre display-s">BC PRO 2026</h3>
+          <p class="ficha-precio precio">$45.000 <span>c/u</span></p>
+          <button class="boton boton-primario" type="button">Agregar</button>
+        </article>
+      </section>
+
+      <section aria-labelledby="t-avisos">
+        <h2 class="display-m" id="t-avisos">Avisos en línea</h2>
+        <div class="apilado">
+          <div class="aviso" data-tipo="exito" data-icono="check">
+            <p>Pedido registrado. Reservamos tu stock por 24 horas (ejemplo).</p>
+          </div>
+          <div class="aviso" data-tipo="aviso" data-icono="alerta">
+            <p>Quedan 2 unidades de este sabor (ejemplo).</p>
+          </div>
+          <div class="aviso" data-tipo="error" data-icono="alerta">
+            <p>No pudimos cargar el catálogo. Revisa tu conexión y vuelve a intentarlo.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-esqueleto">
+        <h2 class="display-m" id="t-esqueleto">Esqueleto</h2>
+        <div class="apilado" aria-busy="true" aria-label="Cargando">
+          <span class="esqueleto esqueleto-titulo"></span>
+          <span class="esqueleto esqueleto-linea"></span>
+          <span class="esqueleto esqueleto-linea" style="width: 80%"></span>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-progreso">
+        <h2 class="display-m" id="t-progreso">Barra de Compra 5+</h2>
+        <div class="apilado">
+          <div
+            class="barra-progreso"
+            id="barra"
+            role="progressbar"
+            aria-label="Unidades para precio por mayor"
+            aria-valuemin="0"
+            aria-valuemax="5"
+            aria-valuenow="0"
+          >
+            <span class="barra-progreso-relleno"></span>
+          </div>
+          <p id="barra-texto">Te faltan 5 para precio por mayor</p>
+          <div class="fila">
+            <button class="boton boton-secundario" type="button" data-progreso="0">0 de 5</button>
+            <button class="boton boton-secundario" type="button" data-progreso="3">3 de 5</button>
+            <button class="boton boton-secundario" type="button" data-progreso="5">5 de 5</button>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-interruptor">
+        <h2 class="display-m" id="t-interruptor">Interruptor dispositivo / caja</h2>
+        <div class="apilado producto-cruzado" data-producto="os">
+          <div class="foto-doble">
+            <img id="foto-dispositivo" src="/assets/productos/lost-mary-os5000.webp" width="900" height="900" alt="" />
+            <img id="foto-caja" src="/assets/compras5/os.webp" width="900" height="900" alt="" />
+          </div>
+          <div class="interruptor-foto" role="group" aria-label="Foto">
+            <button type="button" aria-pressed="true" data-foto="dispositivo">Dispositivo</button>
+            <button type="button" aria-pressed="false" data-foto="caja">Caja</button>
+          </div>
+        </div>
+        <div class="fila">
+          <figure class="estado">
+            <div class="interruptor-foto" role="group" aria-label="Foto (hover)">
+              <button type="button" aria-pressed="true">Dispositivo</button>
+              <button type="button" aria-pressed="false" data-muestra="hover">Caja</button>
+            </div>
+            <figcaption>Hover en Caja</figcaption>
+          </figure>
+          <figure class="estado">
+            <div class="interruptor-foto" role="group" aria-label="Foto (foco)">
+              <button type="button" aria-pressed="true" data-muestra="foco">Dispositivo</button>
+              <button type="button" aria-pressed="false">Caja</button>
+            </div>
+            <figcaption>Foco en Dispositivo</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-movimiento">
+        <h2 class="display-m" id="t-movimiento">Movimiento</h2>
+
+        <h3>Toast</h3>
+        <div class="fila">
+          <button class="boton boton-secundario" type="button" data-toast="info">Toast info</button>
+          <button class="boton boton-secundario" type="button" data-toast="exito">Toast éxito</button>
+          <button class="boton boton-secundario" type="button" data-toast="error">Toast error</button>
+        </div>
+
+        <h3>Modal</h3>
+        <div class="fila">
+          <button class="boton boton-secundario" type="button" data-abrir="modal-vaciar">Vaciar carrito</button>
+          <button class="boton boton-secundario" type="button" data-abrir="modal-edad">Verificación de edad</button>
+        </div>
+
+        <h3>Vuelo al carrito</h3>
+        <div class="fila">
+          <article class="tarjeta-producto" data-producto="eb" style="width: 260px">
+            <img
+              class="tarjeta-foto"
+              id="foto-vuelo"
+              src="/assets/productos/ebcreate-bc-pro-2026-40000.webp"
+              width="900"
+              height="900"
+              alt="Vapeador EBCREATE BC PRO 2026"
+            />
+            <p class="tarjeta-marca">EBCREATE · 40.000 puffs</p>
+            <h4 class="tarjeta-nombre display-s"><a href="#ejemplo">BC PRO 2026</a></h4>
+            <p class="tarjeta-precio precio">$45.000</p>
+            <button class="boton boton-primario" type="button" id="agregar-vuelo">Agregar</button>
+          </article>
+          <button
+            class="boton boton-icono carrito-muestra"
+            type="button"
+            id="carrito-muestra"
+            aria-label="Carrito de ejemplo, 0 unidades"
+            data-icono="bolsa"
+          >
+            <span class="contador" data-contador hidden>0</span>
+          </button>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-iconos">
+        <h2 class="display-m" id="t-iconos">Íconos</h2>
+        <div class="iconos" id="iconos"></div>
+      </section>
+    </main>
+
+    <dialog class="modal" id="modal-vaciar" aria-labelledby="modal-vaciar-titulo">
+      <h2 class="modal-titulo display-s" id="modal-vaciar-titulo">¿Vaciar el carrito?</h2>
+      <p>Se quitan todos los productos (ejemplo). Esc o "Cancelar" cierran el diálogo.</p>
+      <div class="modal-acciones">
+        <button class="boton boton-secundario" type="button" data-cerrar>Cancelar</button>
+        <button class="boton boton-primario" type="button" data-cerrar data-toast-cierre="Carrito vaciado (ejemplo)">
+          Vaciar carrito
+        </button>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="modal-edad" data-obligatorio aria-labelledby="modal-edad-titulo">
+      <h2 class="modal-titulo display-s" id="modal-edad-titulo">Solo para mayores de 18 años</h2>
+      <p>Ejemplo de diálogo obligatorio: Esc no lo cierra. Solo se sale con un botón.</p>
+      <div class="modal-acciones">
+        <button class="boton boton-secundario" type="button" data-cerrar>Salir de la muestra</button>
+        <button class="boton boton-primario" type="button" data-cerrar>Soy mayor de 18</button>
+      </div>
+    </dialog>
+
+    <script type="module">
+      // Interacción de la muestra. Solo llama la API pública de js/motion.js y los íconos.
+      import { toast, abrirModal, cerrarModal, progreso, volarAlCarrito, cruzar, reducido } from '/js/motion.js';
+      import { icono, TRAZOS } from '/js/tienda/iconos.js';
+      import { visualProducto } from '/js/tienda/productos-visual.js';
+
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => [...document.querySelectorAll(s)];
+
+      $('#estado-reducido').textContent = reducido() ? 'sí' : 'no';
+
+      // Íconos: delante del texto del control (o solo, en los botones de ícono)
+      for (const el of $$('[data-icono]')) el.prepend(icono(el.dataset.icono));
+      for (const nombre of Object.keys(TRAZOS)) {
+        const figura = document.createElement('figure');
+        const pie = document.createElement('figcaption');
+        pie.textContent = nombre;
+        figura.append(icono(nombre), pie);
+        $('#iconos').append(figura);
+      }
+
+      // Glow y foto por producto (DESIGN.md §2.2)
+      for (const el of $$('[data-producto]')) {
+        const { glow } = visualProducto({ id: el.dataset.producto });
+        el.style.setProperty('--glow', glow);
+      }
+
+      // Cargando interactivo
+      $('#probar-cargando').addEventListener('click', (e) => {
+        const b = e.currentTarget;
+        b.setAttribute('aria-busy', 'true');
+        setTimeout(() => b.removeAttribute('aria-busy'), 2000);
+      });
+
+      // Chips de filtro: uno seleccionado a la vez; los agotados no se seleccionan
+      for (const chip of $$('#chips-filtro .chip')) {
+        chip.addEventListener('click', () => {
+          if (chip.getAttribute('aria-disabled') === 'true') return;
+          for (const otro of $$('#chips-filtro .chip')) otro.setAttribute('aria-pressed', String(otro === chip));
+        });
+      }
+
+      // Stepper interactivo de 1 a 10
+      const stepper = $('#stepper-vivo');
+      const [menos, mas] = stepper.querySelectorAll('.stepper-boton');
+      const valor = stepper.querySelector('.stepper-valor');
+      const limite = stepper.parentElement.querySelector('.stepper-limite');
+      const pintarStepper = (n) => {
+        valor.textContent = String(n);
+        menos.disabled = n <= 1;
+        mas.disabled = n >= 10;
+        limite.hidden = n < 10;
+      };
+      menos.addEventListener('click', () => pintarStepper(Number(valor.textContent) - 1));
+      mas.addEventListener('click', () => pintarStepper(Number(valor.textContent) + 1));
+      pintarStepper(1);
+
+      // Toast
+      const textos = {
+        info: 'Agregado: OS5000 · Mary Dream (ejemplo)',
+        exito: 'Código copiado (ejemplo)',
+        error: 'No pudimos registrar el pedido. Inténtalo de nuevo (ejemplo).',
+      };
+      for (const b of $$('[data-toast]'))
+        b.addEventListener('click', () => toast(textos[b.dataset.toast], { tipo: b.dataset.toast }));
+
+      // Modal
+      for (const b of $$('[data-abrir]'))
+        b.addEventListener('click', () => abrirModal(document.getElementById(b.dataset.abrir)));
+      for (const b of $$('dialog [data-cerrar]'))
+        b.addEventListener('click', async () => {
+          await cerrarModal(b.closest('dialog'));
+          if (b.dataset.toastCierre) toast(b.dataset.toastCierre, { tipo: 'exito' });
+        });
+
+      // Barra de progreso
+      const barra = $('#barra');
+      for (const b of $$('[data-progreso]'))
+        b.addEventListener('click', () => {
+          const n = Number(b.dataset.progreso);
+          progreso(barra, n / 5);
+          $('#barra-texto').textContent =
+            n >= 5 ? 'Precio por mayor activo' : `Te faltan ${5 - n} para precio por mayor`;
+        });
+
+      // Interruptor dispositivo / caja con fundido cruzado
+      const fotos = { dispositivo: $('#foto-dispositivo'), caja: $('#foto-caja') };
+      for (const b of $$('[data-foto]'))
+        b.addEventListener('click', () => {
+          if (b.getAttribute('aria-pressed') === 'true') return;
+          for (const o of $$('[data-foto]')) o.setAttribute('aria-pressed', String(o === b));
+          const entra = fotos[b.dataset.foto];
+          const sale = b.dataset.foto === 'caja' ? fotos.dispositivo : fotos.caja;
+          cruzar(sale, entra);
+        });
+
+      // Vuelo al carrito: vuela, suma y avisa
+      const carrito = $('#carrito-muestra');
+      const contador = carrito.querySelector('[data-contador]');
+      $('#agregar-vuelo').addEventListener('click', async () => {
+        await volarAlCarrito($('#foto-vuelo'), carrito);
+        const n = Number(contador.textContent) + 1;
+        contador.textContent = String(n);
+        contador.hidden = false;
+        carrito.setAttribute('aria-label', `Carrito de ejemplo, ${n} unidades`);
+        toast('Agregado: BC PRO 2026 · Pineapple POM (ejemplo)');
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,658 @@
+/* Página de inicio (Fase 2, TASK-005): DESIGN.md §7 (neblina), §9 y §12.1. Hero portado de
+   docs/prototipos/hero-b.html + hero.css (valores de B) sin los controles del prototipo. Solo tokens de color. */
+
+/* Glow del producto por defecto del HTML (mo, DESIGN.md §2.2); JS lo cambia en línea si el destacado es otro. */
+:root {
+  --glow-inicio: #ff443f;
+}
+
+.inicio {
+  display: block;
+}
+
+/* ---------------------------------------------------------------- Hero */
+.escaparate {
+  --glow: var(--glow-inicio);
+  --alto-hero: min(calc(100svh - var(--alto-cabecera, 72px)), 880px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(calc(100svh - var(--alto-cabecera, 72px)), 880px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(8px, 2vw, 24px) clamp(16px, 4vw, 40px) clamp(20px, 3vw, 36px);
+}
+
+/* Neblina: franjas de luz alargadas (no manchas), solo transform y opacity en movimiento */
+.neblina {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(120% 70% at 50% 110%, var(--noche-800), var(--noche-950) 70%);
+}
+.capa {
+  position: absolute;
+  left: -30%;
+  width: 160%;
+  border-radius: 50%;
+  will-change: transform, opacity;
+}
+.capa-1 {
+  top: 30%;
+  height: 34%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--glow) 42%, transparent), transparent);
+}
+.capa-2 {
+  top: 12%;
+  height: 26%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--hielo) 16%, transparent), transparent);
+}
+.capa-3 {
+  top: 48%;
+  height: 30%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--azul-hondo) 34%, transparent), transparent);
+}
+.capa-4 {
+  top: 66%;
+  height: 22%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--glow) 26%, transparent), transparent);
+}
+.capa-5 {
+  top: 2%;
+  height: 20%;
+  left: -10%;
+  width: 120%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--azul-hondo) 22%, transparent), transparent);
+}
+/* Grano fino para que los degradados no se vean digitales (estático) */
+.neblina::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.titulo {
+  grid-row: 1;
+  grid-column: 1;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: var(--texto);
+}
+/* La máscara de SplitText recorta por línea: se le da aire para tildes (la Ó de Chakra Petch sube ~0,2 em) */
+.titulo .linea {
+  padding-block: 0.26em 0.06em;
+  margin-block: -0.26em -0.06em;
+}
+
+.escena {
+  grid-row: 1 / 3;
+  grid-column: 1;
+  z-index: 2;
+  position: relative;
+  display: grid;
+  place-items: end center;
+  align-self: stretch;
+  pointer-events: none;
+}
+/* El dispositivo nunca parte invisible: es el LCP y se pinta antes de que llegue GSAP. La entrada de
+   entradaHero() lo trae con y y scale; su autoAlpha queda anulado aquí (decisión TASK-005, DESIGN.md §6.6). */
+.escaparate .dispositivo {
+  position: relative;
+  z-index: 2;
+  margin-bottom: clamp(0px, 2vw, 16px);
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.escaparate-foto {
+  width: auto;
+  height: clamp(300px, 56svh, 560px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 46px color-mix(in oklab, var(--glow) 38%, transparent));
+}
+/* Segunda foto para el fundido cruzado cuando el destacado real no es el del HTML */
+.escaparate-foto-otra {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+}
+.piso {
+  /* Centrado con left/bottom y no con `translate`: GSAP anima su transform (scaleX) en la entrada. */
+  position: absolute;
+  bottom: -34px;
+  left: calc(50% - min(70vw, 620px) / 2);
+  width: min(70vw, 620px);
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--glow) 55%, transparent), transparent);
+  opacity: 0.8;
+}
+
+.pie {
+  grid-row: 3;
+  grid-column: 1;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--e-5);
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  pointer-events: none; /* Su hueco central no tapa los controles del hero en pantallas bajas */
+}
+.pie > * {
+  pointer-events: auto;
+}
+.texto-hero {
+  max-width: 34ch;
+}
+.texto-hero p {
+  margin: 0 0 var(--e-4);
+  /* Va sobre el glow de cada producto: --texto-2 no llega a 4,5:1 con los rojos y rosas */
+  color: var(--texto);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+.escaparate-instagram {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--e-2);
+  font-size: 0.875rem;
+  color: var(--texto);
+}
+.ficha-nombre .ficha-enlace {
+  color: inherit;
+  text-decoration: none;
+}
+.ficha-nombre .ficha-enlace:hover {
+  color: var(--hielo);
+}
+/* Reserva la línea del precio mientras llega el catálogo (sin saltos) */
+.ficha-precio {
+  min-height: 1.2em;
+}
+.ficha .boton[hidden] {
+  display: none;
+}
+.neblina-glow {
+  position: absolute;
+  inset: 0;
+}
+/* Video de humo: opaco y teñido dentro de su grupo. Sin blend contra la página, que es lo que cuesta en móvil. */
+.humo {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  opacity: 0.6;
+}
+.humo-medio {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.humo-tinte {
+  position: absolute;
+  inset: 0;
+  background: var(--glow);
+  mix-blend-mode: multiply;
+}
+.hero-velo {
+  position: absolute;
+  z-index: 3;
+  left: calc(50% - min(45vw, 300px));
+  bottom: 0;
+  width: min(90vw, 600px);
+  height: 100%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--hielo) 28%, transparent), transparent);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.escaparate .dispositivo {
+  pointer-events: auto;
+  touch-action: pan-y;
+  user-select: none;
+}
+.escaparate-foto {
+  -webkit-user-drag: none;
+}
+.hero-controles {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+}
+.hero-control {
+  position: absolute;
+  top: 38%;
+  margin-top: -22px;
+  pointer-events: auto;
+}
+.hero-control-anterior {
+  left: calc(28% - 56px);
+}
+.hero-control-siguiente {
+  right: calc(28% - 56px);
+}
+.hero-control-pausa {
+  top: calc(38% + 52px);
+  right: calc(28% - 56px);
+}
+.ficha {
+  min-height: 116px;
+}
+.escaparate[data-estado='marca'] :is(.dispositivo, .piso, .ficha) {
+  display: none;
+}
+
+/* Espera de la entrada, solo con JS (`scripting: enabled`, sin script en línea) y con movimiento: desde el primer
+   pintado hasta que js/tienda/paginas/inicio.js marca <html> con .hero-js (y .hero-espera, que quita entradaHero()).
+   Se ocultan solo los elementos que la entrada trae desde invisibles; la foto (LCP) queda visible, abajo y algo más
+   pequeña, como la recibe entradaHero(). Respaldo CSS: a los 1,5 s todo se muestra aunque el JS nunca llegue.
+   Sin JS (o sin soporte de `scripting`) no hay espera: el hero se ve completo. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html:not(.hero-js) .escaparate :is(.titulo, .piso, .pie),
+  .hero-espera .escaparate :is(.titulo, .piso, .pie) {
+    visibility: hidden;
+    animation: hero-respaldo 0s linear 1.5s forwards;
+  }
+  html:not(.hero-js) .escaparate .dispositivo,
+  .hero-espera .escaparate .dispositivo {
+    transform: translateY(70px) scale(0.94);
+    animation: hero-respaldo-foto 1.1s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards;
+  }
+}
+@keyframes hero-respaldo {
+  to {
+    visibility: visible;
+  }
+}
+@keyframes hero-respaldo-foto {
+  to {
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .escaparate {
+    min-height: auto;
+    grid-template-rows: auto auto auto;
+  }
+  .escena {
+    grid-row: 2;
+    margin-top: calc(var(--hero-titulo) * -0.18);
+  }
+  .escaparate-foto {
+    height: clamp(170px, calc(100svh - 490px), 360px);
+  }
+  .escaparate .dispositivo {
+    margin-bottom: 0;
+  }
+  .pie {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: var(--e-3);
+    margin-top: var(--e-2);
+  }
+  .ficha {
+    min-width: 0;
+  }
+  .texto-hero p {
+    margin-bottom: var(--e-3);
+  }
+  .ctas {
+    flex-wrap: nowrap;
+  }
+  .ctas .boton {
+    flex: 1 1 auto;
+    padding-inline: var(--e-3);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 374px) {
+  .ctas {
+    flex-wrap: wrap;
+  }
+}
+@media (min-width: 761px) and (max-width: 1099px) {
+  .escaparate {
+    grid-template-rows: auto auto auto;
+  }
+  .escena {
+    grid-row: 2;
+    align-self: start;
+    margin-top: calc(var(--hero-titulo) * -0.14);
+  }
+  .escaparate .dispositivo {
+    margin-bottom: var(--e-2);
+  }
+  .escaparate-foto {
+    height: clamp(240px, calc(var(--alto-hero) - var(--hero-titulo) * 1.78 - 270px), 460px);
+  }
+  .ficha {
+    flex: 0 1 300px;
+    min-width: 0;
+  }
+  .ctas .boton {
+    padding-inline: var(--e-4);
+  }
+}
+@media (min-width: 1100px) {
+  .escena {
+    grid-row: 1 / 4;
+    align-self: end;
+  }
+  .escaparate .dispositivo {
+    margin-bottom: 0;
+  }
+  .escaparate-foto {
+    height: clamp(260px, calc(var(--alto-hero) - var(--hero-titulo) * 1.8 - 28px), 560px);
+  }
+  .piso {
+    bottom: -18px;
+  }
+}
+@media (min-width: 375px) and (max-width: 760px) {
+  .ficha {
+    column-gap: var(--e-3);
+  }
+  .ficha-nombre {
+    font-size: 1.25rem;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 374px), (min-width: 761px) and (max-width: 1099px) {
+  .ficha {
+    min-height: 142px;
+  }
+}
+
+/* ---------------------------------------------------------------- Secciones */
+.inicio-seccion {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--e-8) clamp(16px, 4vw, 40px) 0;
+}
+.inicio > .inicio-seccion:last-child {
+  padding-bottom: var(--e-8);
+}
+@media (min-width: 768px) {
+  .inicio-seccion {
+    padding-top: var(--e-9);
+  }
+  .inicio > .inicio-seccion:last-child {
+    padding-bottom: var(--e-9);
+  }
+}
+.inicio-seccion > .display-m,
+.seccion-cabecera {
+  margin: 0 0 var(--e-5);
+}
+.seccion-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e-2) var(--e-5);
+}
+
+/* Marcas */
+.inicio-seccion.marcas {
+  padding-top: var(--e-7);
+}
+.marcas-titulo {
+  margin: 0 0 var(--e-4);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--texto-2);
+}
+.marcas-lista {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(200px, 62%);
+  gap: var(--e-3);
+  min-height: 88px;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  list-style: none;
+}
+.marcas-lista > li {
+  scroll-snap-align: start;
+}
+.marca-enlace {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--e-3);
+  min-height: 88px;
+  padding: var(--e-3);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-m);
+  background: var(--noche-800);
+  color: var(--texto);
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+.marca-enlace:hover {
+  background: var(--noche-700);
+  border-color: var(--borde-control);
+}
+.marca-foto {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+.marca-nombre {
+  display: block;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.marca-detalle {
+  display: block;
+  margin-top: var(--e-1);
+  font-size: 0.875rem;
+  color: var(--texto-2);
+}
+@media (min-width: 768px) {
+  .marcas-lista {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    min-height: 188px;
+    overflow: visible;
+  }
+}
+
+/* Destacados: tarjetas de js/tienda/tarjeta.js */
+.destacados-rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--e-5);
+}
+.destacados-rejilla .esqueleto-corta {
+  width: 50%;
+}
+.destacados-error {
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.destacados-error p {
+  margin: 0;
+}
+@media (max-width: 599px) {
+  .destacados-rejilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e-3);
+  }
+  .destacados-rejilla .tarjeta-producto {
+    padding: var(--e-2) var(--e-2) var(--e-3);
+  }
+  .destacados-rejilla .tarjeta-nombre {
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Banner de Compra 5+ */
+.inicio-seccion.banner-compra5 {
+  padding-top: 0;
+  margin-top: var(--e-8);
+}
+.banner-compra5 {
+  --glow: var(--glow-inicio);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--e-5);
+  align-items: center;
+}
+.banner-compra5 > * {
+  min-width: 0;
+}
+.banner-texto p {
+  margin: var(--e-3) 0 var(--e-5);
+  color: var(--texto-2);
+}
+@media (min-width: 768px) {
+  .banner-compra5 {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--e-8);
+  }
+}
+.compra5-escena {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-l);
+  background: var(--noche-800);
+  overflow: hidden;
+}
+.compra5-escena[hidden],
+.compra5-dato[hidden] {
+  display: none;
+}
+.compra5-unidades {
+  --unidad: min(calc((100vw - 64px) / 3), 190px);
+  display: flex;
+  padding-inline-end: calc(var(--unidad) * 0.5);
+}
+.compra5-unidad {
+  width: var(--unidad);
+  height: auto;
+  aspect-ratio: 1;
+  margin-inline-end: calc(var(--unidad) * -0.5);
+  object-fit: contain;
+  filter: drop-shadow(0 14px 18px color-mix(in oklab, var(--glow) 26%, transparent));
+}
+/* Ola corta y única al entrar a pantalla (menos de 5 s, WCAG 2.2.2). El estado inicial ya es el final. */
+@media (prefers-reduced-motion: no-preference) {
+  .compra5-ola .compra5-unidad {
+    animation: compra5-ola 1100ms cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i, 0) * 120ms) 4 alternate;
+  }
+}
+@keyframes compra5-ola {
+  to {
+    transform: translateY(-14px);
+  }
+}
+.compra5-precios {
+  display: grid;
+  gap: var(--e-1);
+  margin: 0;
+}
+.compra5-mayor {
+  font-size: 1.75rem;
+  color: var(--texto);
+}
+.compra5-detal {
+  color: var(--texto-2);
+}
+.banner-texto .compra5-referencia {
+  margin: var(--e-1) 0 var(--e-5);
+}
+@media (min-width: 768px) {
+  .compra5-escena {
+    min-height: 360px;
+  }
+  .compra5-unidades {
+    --unidad: clamp(110px, 15vw, 190px);
+  }
+}
+
+/* Cómo comprar: 3 pasos reales (secuencia: aquí sí se numera) */
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--e-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.paso {
+  display: grid;
+  align-content: start;
+  gap: var(--e-3);
+  padding: var(--e-5);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-m);
+  background: var(--noche-800);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.paso-numero {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--texto-2);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  .pasos {
+    grid-template-columns: 1fr;
+    gap: var(--e-3);
+  }
+}
+
+/* Selector de sabor del hero (<dialog class="modal">) */
+.selector-sabor p {
+  margin: var(--e-1) 0 0;
+  color: var(--texto-2);
+}
+.selector-sabor-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  margin: var(--e-4) 0 var(--e-5);
+}
+
+/* Versión reducida: la neblina queda quieta y algo más tenue que en su punto medio animado */
+@media (prefers-reduced-motion: reduce) {
+  .capa {
+    opacity: 0.75;
+  }
+}

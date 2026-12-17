@@ -1,0 +1,111 @@
+/* Privacidad y 404 (Fase 2, TASK-010): DESIGN.md §12.6. La neblina de la 404 es quieta y sin color de producto. */
+
+.legal {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--e-6) clamp(16px, 4vw, 40px) var(--e-8);
+}
+.legal-texto {
+  max-width: 65ch;
+}
+.legal-texto h2 {
+  margin: var(--e-6) 0 var(--e-3);
+}
+.legal-texto p {
+  max-width: 35em; /* ≈ 70 caracteres en DM Sans */
+  margin: 0;
+  color: var(--texto-2);
+  text-wrap: pretty;
+}
+.legal-texto p + p {
+  margin-top: var(--e-3);
+}
+.legal-texto dl {
+  margin: 0;
+  color: var(--texto-2);
+}
+.legal-texto dt {
+  font-weight: 600;
+  color: var(--texto);
+}
+.legal-texto dd {
+  margin: 0 0 var(--e-2);
+}
+
+/* ---------------------------------------------------------------- 404 */
+.error404 {
+  --glow: var(--azul-hondo);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--e-4);
+  min-height: calc(100dvh - var(--alto-cabecera));
+  padding: var(--e-7) clamp(16px, 4vw, 40px);
+  overflow: hidden;
+  text-align: center;
+}
+.neblina {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(120% 70% at 50% 110%, var(--noche-800), var(--noche-950) 70%);
+}
+.capa {
+  position: absolute;
+  left: -30%;
+  width: 160%;
+  border-radius: 50%;
+  opacity: 0.75;
+}
+.capa-1 {
+  top: 30%;
+  height: 34%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--glow) 42%, transparent), transparent);
+}
+.capa-2 {
+  top: 12%;
+  height: 26%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--hielo) 16%, transparent), transparent);
+}
+.capa-3 {
+  top: 48%;
+  height: 30%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--azul-hondo) 34%, transparent), transparent);
+}
+.capa-4 {
+  top: 66%;
+  height: 22%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--glow) 26%, transparent), transparent);
+}
+.capa-5 {
+  top: 2%;
+  left: -10%;
+  width: 120%;
+  height: 20%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--azul-hondo) 22%, transparent), transparent);
+}
+.error404-numero {
+  margin: 0;
+}
+.error404-texto {
+  max-width: 50ch;
+  margin: 0;
+  color: var(--texto-2);
+  text-wrap: pretty;
+}
+.error404-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--e-3);
+  margin-top: var(--e-3);
+}
+
+@media (min-width: 768px) {
+  .legal {
+    padding-bottom: var(--e-9);
+  }
+}

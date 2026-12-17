@@ -1,0 +1,158 @@
+/* Página /catalogo (Fase 2, TASK-006): DESIGN.md §4 (rejilla), §8 (estados) y §12.2. Solo tokens de color; sin
+   backdrop-filter. Los estados de chip, campo y tarjeta vienen de css/componentes.css; aquí solo el diseño de la página. */
+
+.catalogo {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--e-6) clamp(16px, 4vw, 40px) var(--e-8);
+}
+@media (min-width: 768px) {
+  .catalogo {
+    padding-bottom: var(--e-9);
+  }
+}
+
+.catalogo-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--e-2) var(--e-5);
+  margin-bottom: var(--e-4);
+}
+.catalogo-contador {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--texto-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- Filtros */
+.catalogo-filtros {
+  display: grid;
+  gap: var(--e-3);
+  margin-bottom: var(--e-5);
+}
+.catalogo-filtros .campo {
+  max-width: 560px;
+}
+.catalogo-buscador {
+  position: relative;
+}
+.catalogo-buscador .icono {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  width: 20px;
+  height: 20px;
+  color: var(--texto-2);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+.catalogo-buscador input {
+  padding-left: 44px;
+}
+.catalogo-grupo {
+  display: grid;
+  gap: var(--e-2);
+}
+.catalogo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+/* Mientras carga, los grupos de chips reservan su espacio sin mostrarse (evita saltos al aparecer) */
+.catalogo-filtros:not([data-listo]) .catalogo-grupo {
+  visibility: hidden;
+}
+.catalogo-chips {
+  min-height: 48px;
+}
+/* Desde 600 px la etiqueta va al lado de sus chips: los productos suben sin perder filtros */
+@media (min-width: 600px) {
+  .catalogo-grupo {
+    grid-template-columns: 56px minmax(0, 1fr);
+    align-items: center;
+  }
+}
+.tarjeta-puffs {
+  white-space: nowrap;
+}
+.catalogo-limpiar {
+  justify-self: start;
+}
+/* Móvil: cada grupo es una sola fila que se desplaza dentro de su caja (la página no se desplaza de lado) */
+@media (max-width: 599px) {
+  .catalogo-chips {
+    flex-wrap: nowrap;
+    margin-inline: calc(-1 * clamp(16px, 4vw, 40px));
+    padding: 2px clamp(16px, 4vw, 40px);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .catalogo-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .catalogo-chips .chip {
+    flex: none;
+  }
+}
+
+/* ---------------------------------------------------------------- Rejilla (§4) */
+.catalogo-rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--e-5);
+}
+@media (max-width: 599px) {
+  .catalogo-rejilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--e-3);
+  }
+  .catalogo-rejilla .tarjeta-producto {
+    padding: var(--e-2) var(--e-2) var(--e-3);
+  }
+  .catalogo-rejilla .tarjeta-nombre {
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+  }
+}
+/* Una tarjeta filtrada se oculta con hidden; su display: grid de componentes.css no debe ganarle */
+.catalogo-rejilla .tarjeta-producto[hidden] {
+  display: none;
+}
+/* Foco visible del enlace que cubre la tarjeta: el anillo rodea toda la tarjeta */
+.tarjeta-producto:has(.tarjeta-producto-enlace:focus-visible) {
+  outline: 2px solid var(--hielo);
+  outline-offset: 2px;
+}
+.tarjeta-producto-enlace:focus-visible {
+  outline: none;
+}
+/* La tarjeta entera es el área táctil y el cursor lo dice */
+.tarjeta-producto {
+  cursor: pointer;
+}
+/* Pie de la tarjeta: la tarjeta se estira igual en la fila y el precio queda abajo */
+.catalogo-rejilla .tarjeta-producto {
+  align-content: start;
+}
+/* "Agotado" ya no tiene botón: respira como el resto del texto */
+.catalogo-rejilla .tarjeta-agotado {
+  margin-top: var(--e-1);
+}
+
+/* ---------------------------------------------------------------- Sin resultados y error de carga */
+.catalogo-aviso {
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 640px;
+}
+.catalogo-aviso > div {
+  flex: 1 1 240px;
+}
+.catalogo-aviso .boton {
+  flex: none;
+}

@@ -1,0 +1,60 @@
+<div id="cart-feedback" class="sr-only" role="status" aria-live="polite"></div>
+<div class="searchbox" id="searchbox" role="dialog" aria-modal="true" aria-labelledby="busquedaTitulo">
+  <div class="busqueda-caja">
+    <div class="busqueda-cabeza">
+      <h2 class="display-s" id="busquedaTitulo">Encuentra tu referencia</h2>
+      <button class="boton boton-icono" id="closeSearch" type="button" aria-label="Cerrar búsqueda">
+        <span data-icono="cerrar"></span>
+      </button>
+    </div>
+    <div class="campo">
+      <label class="sr-only" for="searchInput">Buscar por marca, modelo o sabor</label>
+      <input id="searchInput" type="search" autocomplete="off" placeholder="Busca marca, modelo o sabor" />
+    </div>
+    <div class="busqueda-resultados" id="searchResults" aria-live="polite">
+      Escribe una marca, referencia o sabor para buscar.
+    </div>
+  </div>
+</div>
+<div
+  id="nebluaAgeGate"
+  data-prueba="dialogo-edad"
+  class="neblua-age"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="ageGateTitle"
+  hidden
+>
+  <div class="neblua-age-box">
+    <img
+      class="neblua-age-logo"
+      src="/assets/marca/logo-grande-1x.webp"
+      srcset="/assets/marca/logo-grande-1x.webp 1x, /assets/marca/logo-grande-2x.webp 2x"
+      width="148"
+      height="96"
+      alt="NEBLUA VAPE"
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="insignia-edad neblua-age-sello" aria-hidden="true">18+</span>
+    <h2 id="ageGateTitle">SOLO PARA MAYORES DE 18 AÑOS</h2>
+    <p>
+      Este sitio presenta productos con nicotina. Confirma tu mayoría de edad para continuar. La verificación documental
+      se realizará antes de confirmar cualquier pedido.
+    </p>
+    <div class="neblua-age-actions">
+      <button class="boton boton-primario" id="ageYes" type="button">Soy mayor de 18</button
+      ><button class="boton boton-secundario" id="ageNo" type="button">Salir</button>
+    </div>
+  </div>
+</div>
+<a
+  class="boton boton-whatsapp whatsapp-flotante"
+  data-whatsapp="Hola, quiero hacer una consulta a NEBLUA VAPE."
+  data-prueba="whatsapp-flotante"
+  hidden
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Escríbenos por WhatsApp (abre en otra pestaña)"
+  ><span data-icono="whatsapp"></span
+></a>

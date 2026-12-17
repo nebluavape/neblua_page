@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es-CO" data-fuente="b">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#050b14" />
+    <meta name="robots" content="noindex" />
+    <title>Prototipo hero b · Chakra Petch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=DM+Sans:opsz,wght@9..40,400..700&display=swap"
+    />
+    <link rel="stylesheet" href="hero.css" />
+    <link rel="preload" as="image" href="/assets/productos/ebcreate-bc-pro-2026-40000.webp" fetchpriority="high" />
+    <!-- GSAP y SplitText se piden en paralelo con el HTML; los puentes los cargan como script clásico -->
+    <link rel="preload" as="script" href="/js/vendor/gsap-3.15.0/gsap.min.js" />
+    <link rel="preload" as="script" href="/js/vendor/gsap-3.15.0/SplitText.min.js" />
+    <link rel="modulepreload" href="/js/vendor/gsap.js" />
+    <link rel="modulepreload" href="/js/vendor/gsap-split-text.js" />
+    <script type="importmap">
+      {
+        "imports": {
+          "gsap": "/js/vendor/gsap.js",
+          "gsap/SplitText": "/js/vendor/gsap-split-text.js",
+          "gsap/Flip": "/js/vendor/gsap-flip.js",
+          "gsap/ScrollTrigger": "/js/vendor/gsap-scroll-trigger.js"
+        }
+      }
+    </script>
+    <script>
+      // El hero espera a la entrada; si el JS falla, se muestra igual a los 1,5 s.
+      document.documentElement.classList.add('hero-espera');
+      setTimeout(() => document.documentElement.classList.remove('hero-espera'), 1500);
+    </script>
+    <script type="module" src="hero.js"></script>
+  </head>
+  <body>
+    <header class="cabecera">
+      <a class="marca" href="#">NEBLUA <small>TIENDA</small></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#">Catálogo</a>
+        <a href="#">Mayoristas</a>
+        <a href="#">Cómo comprar</a>
+      </nav>
+      <div class="acciones">
+        <span class="edad" title="Solo mayores de 18 años">18+</span>
+        <button class="boton-carrito" type="button" aria-label="Abrir carrito, 2 unidades">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z" />
+            <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+          </svg>
+          <span class="contador" aria-hidden="true">2</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="hero-titulo">
+        <div class="neblina" aria-hidden="true">
+          <div class="capa capa-5"></div>
+          <div class="capa capa-2"></div>
+          <div class="capa capa-1"></div>
+          <div class="capa capa-3"></div>
+          <div class="capa capa-4"></div>
+        </div>
+        <h1 class="titulo" id="hero-titulo">Otra<br />atmósfera.</h1>
+        <div class="escena">
+          <img
+            class="dispositivo"
+            src="/assets/productos/ebcreate-bc-pro-2026-40000.webp"
+            width="900"
+            height="900"
+            alt="Vapeador EBCREATE BC PRO 2026"
+            fetchpriority="high"
+          />
+          <div class="piso" aria-hidden="true"></div>
+        </div>
+        <div class="pie">
+          <div class="texto-hero">
+            <p>
+              Elige tu referencia y tu sabor, registra el pedido y ciérralo por WhatsApp. Pagas por Nequi o Bre-B; el
+              envío se paga al recibir.
+            </p>
+            <div class="ctas">
+              <a class="boton boton-primario" href="#">Ver catálogo</a>
+              <a class="boton boton-secundario" href="#">Compra 5+ por mayor</a>
+            </div>
+          </div>
+          <article class="ficha" aria-label="Producto destacado">
+            <p class="ficha-marca">EBCREATE · 40K puffs</p>
+            <h2 class="ficha-nombre">BC PRO 2026</h2>
+            <p class="ficha-precio">$45.000 <span>c/u</span></p>
+            <button class="boton boton-primario" type="button">Agregar</button>
+          </article>
+        </div>
+      </section>
+    </main>
+    <div class="proto" aria-label="Controles del prototipo">
+      <button type="button" data-producto="eb" aria-pressed="true">BC PRO</button>
+      <button type="button" data-producto="os" aria-pressed="false">OS5000</button>
+      <button type="button" data-producto="space" aria-pressed="false">BX8000</button>
+      <button type="button" data-repetir>Repetir entrada</button>
+      <a href="hero-a.html">Ver la otra fuente</a>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<!-- Panel del carrito (escritorio, derecha) y hoja inferior (móvil), DESIGN.md §9 y §12.7. Lo pinta y conecta
+     js/tienda/panel-carrito.js; los precios y totales salen de js/tienda/carrito.js. El <dialog> ocupa la pantalla
+     (transparente): un clic fuera de la caja tiene como target el propio diálogo y lo cierra. -->
+<dialog class="panel-carrito" id="panelCarrito" data-prueba="panel-carrito" aria-labelledby="panelCarritoTitulo">
+  <div class="panel-carrito-caja" data-panel-caja>
+    <div class="panel-carrito-cabeza" data-arrastre>
+      <span class="panel-carrito-asa" aria-hidden="true"></span>
+      <h2 class="display-s panel-carrito-titulo" id="panelCarritoTitulo">
+        Tu carrito (<span data-carrito-cuenta>0</span>)
+      </h2>
+      <button class="boton boton-icono" type="button" data-cerrar-carrito aria-label="Cerrar carrito">
+        <span data-icono="cerrar"></span>
+      </button>
+    </div>
+    <div class="panel-carrito-cuerpo">
+      <ul class="panel-carrito-lineas" data-carrito-lineas></ul>
+      <div class="panel-carrito-vacio" data-carrito-vacio hidden>
+        <p>Tu carrito está vacío.</p>
+        <a class="boton boton-secundario" href="/catalogo">Ver catálogo</a>
+      </div>
+      <p class="panel-carrito-aviso" data-aviso-carrito role="status" aria-live="polite"></p>
+    </div>
+    <div class="panel-carrito-pie">
+      <dl class="panel-carrito-resumen">
+        <div>
+          <dt>Unidades</dt>
+          <dd data-prueba="unidades-carrito" data-carrito-unidades>0</dd>
+        </div>
+        <div class="panel-carrito-total">
+          <dt>Total</dt>
+          <dd class="precio" data-prueba="total-carrito" data-carrito-total>$0</dd>
+        </div>
+      </dl>
+      <a class="boton boton-primario boton-ancho" href="/pedido" data-prueba="hacer-pedido" data-hacer-pedido
+        >Hacer pedido</a
+      >
+      <button class="enlace boton-enlace panel-carrito-vaciar" type="button" data-vaciar-carrito>Vaciar carrito</button>
+    </div>
+  </div>
+</dialog>
+<dialog
+  class="modal"
+  id="confirmarVaciar"
+  aria-labelledby="confirmarVaciarTitulo"
+  aria-describedby="confirmarVaciarTexto"
+>
+  <h2 class="display-s modal-titulo" id="confirmarVaciarTitulo">¿Vaciar el carrito?</h2>
+  <p id="confirmarVaciarTexto">Se quitan todos los productos del carrito. Esta acción no se puede deshacer.</p>
+  <div class="modal-acciones">
+    <button class="boton boton-secundario" type="button" data-cancelar-vaciar>Cancelar</button
+    ><button class="boton boton-primario" type="button" data-confirmar-vaciar>Vaciar</button>
+  </div>
+</dialog>

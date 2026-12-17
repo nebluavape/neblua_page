@@ -1,0 +1,198 @@
+/* Página /mayoristas (Fase 2, TASK-008): DESIGN.md §8 y §12.4. Solo tokens de color; los estados de stepper, botones
+   y barra vienen de css/componentes.css. Una luz de --glow por tarjeta, contenida en su foto. */
+
+.mayor {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--e-6) clamp(16px, 4vw, 40px) var(--e-8);
+}
+.mayor-cabecera {
+  max-width: 70ch;
+  margin-bottom: var(--e-7);
+}
+.mayor-reglas {
+  max-width: 35em; /* ≈ 70 caracteres en DM Sans */
+  margin: var(--e-4) 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--texto-2);
+  text-wrap: pretty;
+}
+.mayor-lista {
+  display: grid;
+  gap: var(--e-5);
+}
+.mayor-esqueleto {
+  height: 320px;
+  border-radius: var(--radio-m);
+}
+
+/* ---------------------------------------------------------------- Tarjeta */
+.mayor-tarjeta {
+  display: grid;
+  gap: var(--e-5);
+  padding: var(--e-4);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-m);
+  background: var(--noche-800);
+  box-shadow: var(--elev-1);
+  scroll-margin-top: calc(var(--alto-cabecera) + var(--e-4));
+}
+.mayor-foto-caja {
+  position: relative;
+  isolation: isolate;
+  align-self: start;
+  margin: 0;
+}
+/* Piso de luz del producto bajo la foto */
+.mayor-foto-caja::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 6%;
+  left: 6%;
+  aspect-ratio: 8 / 1;
+  margin-top: 69%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--glow) 55%, transparent), transparent);
+}
+.mayor-foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radio-s);
+}
+.mayor-foto-nota {
+  margin-top: var(--e-5);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--texto-2);
+}
+.mayor-tarjeta[data-agotado='true'] .mayor-foto {
+  opacity: 0.5;
+}
+.mayor-contenido {
+  display: grid;
+  align-content: start;
+  gap: var(--e-3);
+  min-width: 0;
+}
+.mayor-marca,
+.mayor-descripcion,
+.mayor-precio,
+.mayor-agotado,
+.mayor-validacion,
+.mayor-total {
+  margin: 0;
+}
+.mayor-marca {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--texto-2);
+}
+.mayor-agotado {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--error);
+}
+.mayor-precio {
+  color: var(--texto-2);
+}
+.mayor-precio-valor {
+  font-size: 1.75rem;
+  color: var(--texto);
+}
+.mayor-precio-normal {
+  margin-left: var(--e-2);
+}
+.mayor-descripcion {
+  color: var(--texto-2);
+  text-wrap: pretty;
+}
+
+/* ---------------------------------------------------------------- Cantidad y agregar */
+.mayor-surtido {
+  margin: 0;
+  color: var(--texto-2);
+}
+.mayor-cantidad {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  max-width: 320px;
+}
+.mayor-validacion {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--error);
+}
+.mayor-validacion:empty {
+  display: none;
+}
+.mayor-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+}
+.mayor-total {
+  font-size: 1.75rem;
+}
+.mayor-vacio {
+  margin: 0;
+  color: var(--texto-2);
+}
+
+/* ---------------------------------------------------------------- Cotización y nota */
+.mayor-cotizar {
+  display: grid;
+  gap: var(--e-5);
+  margin-top: var(--e-8);
+}
+.mayor-cotizar[hidden] {
+  display: none;
+}
+.mayor-cotizar p {
+  max-width: 60ch;
+  margin: var(--e-3) 0 0;
+  color: var(--texto-2);
+  text-wrap: pretty;
+}
+.mayor-cotizar .boton {
+  justify-self: start;
+}
+.mayor-cotizar .icono {
+  margin-right: var(--e-2);
+}
+.mayor-nota {
+  max-width: 37em; /* ≈ 70 caracteres a 14 px */
+  margin: var(--e-7) 0 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--texto-2);
+  text-wrap: pretty;
+}
+.mayor-nota b {
+  color: var(--texto);
+}
+
+@media (min-width: 768px) {
+  .mayor {
+    padding-bottom: var(--e-9);
+  }
+  .mayor-tarjeta {
+    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+    gap: var(--e-6);
+    padding: var(--e-5);
+  }
+  .mayor-cotizar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .mayor-cotizar .boton {
+    justify-self: end;
+  }
+}

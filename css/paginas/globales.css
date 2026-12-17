@@ -1,0 +1,199 @@
+/* Piezas globales de la tienda: pie, búsqueda y verificación de edad (cierre de la Fase 2, S09; reemplaza lo que
+   quedaba en css/tienda.css). Solo tokens de color; sin backdrop-filter, sin glifos ni eyebrows. */
+
+/* ---------------------------------------------------------------- Pie */
+.pie-sitio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3) var(--e-5);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--e-6) 0 var(--e-7);
+  border-top: 1px solid var(--linea);
+  color: var(--texto-2);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.pie-sitio a {
+  color: var(--texto-2);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+.pie-sitio a:hover {
+  color: var(--hielo);
+}
+.pie-logo {
+  display: block;
+  width: auto;
+  height: 72px;
+}
+.pie-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+  min-height: 44px;
+}
+.pie-whatsapp .icono {
+  width: 20px;
+  height: 20px;
+}
+/* El pie reserva espacio para que el WhatsApp flotante no lo tape */
+body:has(.whatsapp-flotante:not([hidden])) .pie-sitio {
+  padding-bottom: calc(var(--e-9) + env(safe-area-inset-bottom, 0px));
+}
+@media (max-width: 1291px) {
+  .pie-sitio {
+    margin-inline: clamp(16px, 4vw, 26px);
+  }
+}
+@media (max-width: 767px) {
+  .pie-sitio {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--e-2);
+  }
+  .pie-sitio > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* ---------------------------------------------------------------- Búsqueda */
+.searchbox {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(var(--e-4), 13vh, 120px) var(--e-4) var(--e-5);
+  overflow-y: auto;
+  background: color-mix(in oklab, var(--noche-950) 92%, transparent);
+}
+.searchbox.open {
+  display: flex;
+}
+.busqueda-caja {
+  width: min(600px, 100%);
+  padding: var(--e-5);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-l);
+  background: var(--noche-800);
+  box-shadow: var(--elev-2);
+}
+.busqueda-cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  margin-bottom: var(--e-4);
+}
+/* Sin la "x" nativa de type="search": se cierra con su botón o con Esc */
+#searchInput::-webkit-search-cancel-button {
+  appearance: none;
+}
+.busqueda-resultados {
+  margin-top: var(--e-3);
+  color: var(--texto-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.search-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--e-2);
+  min-height: 44px;
+  padding: var(--e-3) var(--e-1);
+  border-bottom: 1px solid var(--linea);
+  color: var(--texto);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+.search-link:hover {
+  color: var(--hielo);
+}
+.search-link-marca {
+  color: var(--texto-2);
+}
+.search-link .precio {
+  margin-left: auto;
+  font-size: 1rem;
+}
+@media (max-width: 767px) {
+  .busqueda-caja {
+    padding: var(--e-4);
+  }
+}
+
+/* ---------------------------------------------------------------- Verificación de edad */
+.neblua-age {
+  position: fixed;
+  z-index: 9000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--e-4);
+  background: color-mix(in oklab, var(--noche-950) 93%, transparent);
+}
+.neblua-age-box {
+  width: 100%;
+  max-width: 490px;
+  max-height: calc(100dvh - 40px);
+  padding: var(--e-6);
+  overflow-y: auto;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-l);
+  background: var(--noche-800);
+  box-shadow: var(--elev-2);
+  text-align: center;
+}
+.neblua-age-logo {
+  display: block;
+  width: auto;
+  height: 96px;
+  margin: 0 auto var(--e-4);
+}
+.neblua-age-box .neblua-age-sello {
+  display: inline-flex;
+  height: 36px;
+  padding: 0 var(--e-3);
+  font-size: 1.125rem;
+}
+.neblua-age-box h2 {
+  margin: var(--e-3) 0;
+  color: var(--texto);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.neblua-age-box p {
+  color: var(--texto-2);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.neblua-age-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  margin-top: var(--e-5);
+}
+.neblua-age-actions .boton {
+  flex: 1 1 auto;
+}
+@media (max-width: 767px) {
+  .neblua-age-box {
+    padding: var(--e-5) var(--e-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pie-sitio a,
+  .search-link {
+    transition: none;
+  }
+}

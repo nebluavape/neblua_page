@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "paginas/_componentes.html"
+        ],
+        "createdAt": "2026-10-30T12:23:11.595Z",
+        "reason": "director: es la capa de caja del fundido dispositivo/caja (.foto-doble), oculta a propósito hasta cruzar() (DESIGN.md §6.4)"
+      }
+    ]
+  }
+}

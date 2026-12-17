@@ -1,0 +1,22 @@
+/* Transiciones entre páginas (View Transitions entre documentos). Navegadores sin soporte: navegación normal. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(root) {
+    animation-duration: 0.25s;
+  }
+  /* Foto del producto: de la tarjeta pulsada a la foto principal de /producto/<slug> (DESIGN.md §6.7). El nombre
+     `foto-<id>` lo pone js/tienda/transicion-foto.js; la clase agrupa todos los nombres posibles. */
+  ::view-transition-group(*.foto) {
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+.header {
+  view-transition-name: cabecera;
+}
+.tarjeta-producto-foto,
+.producto-foto {
+  view-transition-class: foto;
+}

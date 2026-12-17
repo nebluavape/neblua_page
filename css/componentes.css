@@ -1,0 +1,835 @@
+/* Componentes de la tienda (Fase 2, TASK-003): DESIGN.md §9 con la matriz de estados §8.
+   Requiere css/base.css (tokens). Solo tokens de color; sin backdrop-filter, sin glifos ni flechas decorativas.
+   Hover y presión son CSS (§6.3): color 160 ms y scale en :active 120 ms. El resto del movimiento lo hace js/motion.js.
+   [data-muestra~="hover|foco|activo"] fuerza un estado solo para la página de muestra (paginas/_componentes.html). */
+
+/* Un componente con display propio sigue respetando el atributo hidden */
+.boton[hidden],
+.chip[hidden],
+.campo[hidden],
+.stepper[hidden],
+.aviso[hidden],
+.toast[hidden],
+.contador[hidden],
+.interruptor-foto[hidden] {
+  display: none;
+}
+
+/* Foco forzado de la muestra: el mismo anillo que :focus-visible de base.css */
+[data-muestra~='foco'] {
+  outline: 2px solid var(--hielo);
+  outline-offset: 3px;
+}
+
+/* Íconos (js/tienda/iconos.js) */
+.icono {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------------------------------------------------------------- Botones */
+.boton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  min-height: 48px;
+  padding: 0 var(--e-5);
+  border: 1px solid transparent;
+  border-radius: var(--radio-pill);
+  background: transparent;
+  color: var(--texto);
+  font: 600 1rem/1 var(--font-texto);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease,
+    transform 120ms ease;
+}
+.boton:active,
+.boton[data-muestra~='activo'] {
+  transform: scale(0.97);
+}
+
+.boton-primario {
+  background: var(--hielo);
+  color: var(--sobre-hielo);
+}
+.boton-primario:hover,
+.boton-primario[data-muestra~='hover'] {
+  background: var(--hielo-hover);
+}
+
+.boton-secundario {
+  border-color: var(--borde-control);
+  color: var(--texto);
+}
+.boton-secundario:hover,
+.boton-secundario[data-muestra~='hover'] {
+  border-color: var(--texto-2);
+  background: color-mix(in oklab, var(--texto) 6%, transparent);
+}
+
+/* Solo "Enviar mi pedido por WhatsApp". Sin número de la tienda se oculta (hidden) y va un aviso en su lugar. */
+.boton-whatsapp {
+  background: var(--whatsapp);
+  color: var(--sobre-hielo);
+}
+.boton-whatsapp:hover,
+.boton-whatsapp[data-muestra~='hover'] {
+  background: color-mix(in oklab, var(--whatsapp) 90%, var(--texto));
+}
+/* Variante protagonista de la confirmación del pedido: ancho completo, 56 px */
+.boton-ancho {
+  width: 100%;
+  min-height: 56px;
+}
+
+/* Botón de ícono (carrito, cerrar, más y menos): 44 x 44 */
+.boton-icono {
+  width: 44px;
+  min-height: 44px;
+  height: 44px;
+  padding: 0;
+  border-color: var(--borde-control);
+}
+.boton-icono:hover,
+.boton-icono[data-muestra~='hover'] {
+  background: var(--noche-700);
+}
+.boton-icono:active,
+.boton-icono[data-muestra~='activo'] {
+  transform: scale(0.94);
+}
+
+/* Deshabilitado (primario, secundario y WhatsApp comparten el mismo aspecto) */
+.boton:disabled,
+.boton[aria-disabled='true'] {
+  border-color: var(--linea);
+  background: var(--noche-700);
+  color: var(--texto-3);
+  cursor: not-allowed;
+  transform: none;
+}
+.boton-icono:disabled,
+.boton-icono[aria-disabled='true'] {
+  border-color: var(--borde-control);
+  background: transparent;
+  color: var(--texto);
+  opacity: 0.4;
+}
+
+/* Cargando: el texto se vuelve transparente (el ancho no cambia) y aparece un spinner de 18 px */
+.boton[aria-busy='true'] {
+  color: transparent;
+  cursor: progress;
+  pointer-events: none;
+}
+.boton[aria-busy='true'] > * {
+  visibility: hidden;
+}
+.boton[aria-busy='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 18px;
+  height: 18px;
+  margin: auto;
+  border: 2px solid var(--texto);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: girar 0.7s linear infinite;
+}
+.boton-primario[aria-busy='true']::after,
+.boton-whatsapp[aria-busy='true']::after {
+  border-color: var(--sobre-hielo);
+  border-right-color: transparent;
+}
+@keyframes girar {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Contador del carrito (destino del vuelo; oculto en 0 con hidden) */
+.contador {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--radio-pill);
+  background: var(--hielo);
+  color: var(--sobre-hielo);
+  font: 700 0.75rem/20px var(--font-texto);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- Enlace de texto */
+.enlace {
+  color: var(--texto);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 160ms ease;
+}
+.enlace:hover,
+.enlace[data-muestra~='hover'] {
+  color: var(--hielo);
+}
+.enlace .icono {
+  margin-right: var(--e-1);
+  vertical-align: -5px;
+}
+
+/* ---------------------------------------------------------------- Campos */
+.campo {
+  display: grid;
+  gap: var(--e-2);
+}
+.campo > label,
+.campo-etiqueta {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--texto);
+}
+.campo :is(input, select, textarea) {
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--borde-control);
+  border-radius: var(--radio-s);
+  background: var(--noche-800);
+  color: var(--texto);
+  font: 400 1rem/1.5 var(--font-texto);
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.campo textarea {
+  min-height: 96px;
+  padding-block: var(--e-3);
+  resize: vertical;
+}
+.campo :is(input, textarea)::placeholder {
+  color: var(--texto-3);
+  opacity: 1;
+}
+.campo :is(input, select, textarea):hover,
+.campo :is(input, select, textarea)[data-muestra~='hover'] {
+  border-color: var(--texto-2);
+}
+.campo :is(input, select, textarea):focus-visible,
+.campo :is(input, select, textarea)[data-muestra~='foco'] {
+  border-color: var(--hielo);
+}
+.campo :is(input, select, textarea):disabled {
+  background: var(--noche-700);
+  color: var(--texto-3);
+  cursor: not-allowed;
+}
+.campo :is(input, select, textarea)[aria-invalid='true'] {
+  border-color: var(--error);
+}
+.campo-ayuda {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--texto-2);
+}
+/* Mensaje de error debajo del campo, con ícono alerta (nunca solo color) */
+.campo-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e-2);
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--error);
+}
+.campo-error .icono {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+}
+
+/* ---------------------------------------------------------------- Chips (sabor y filtro) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 44px;
+  padding: 0 var(--e-4);
+  border: 1px solid var(--borde-control);
+  border-radius: var(--radio-s);
+  background: var(--noche-800);
+  color: var(--texto);
+  font: 600 1rem/1 var(--font-texto);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+.chip:hover,
+.chip[data-muestra~='hover'] {
+  border-color: var(--texto-2);
+}
+.chip[aria-pressed='true'] {
+  border-color: var(--hielo);
+  background: var(--hielo);
+  color: var(--sobre-hielo);
+}
+/* Nota del chip: "Quedan N" (aviso) o "Agotado" (error). inline-block para no heredar el tachado. */
+.chip-nota {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--aviso);
+  text-decoration: none;
+}
+.chip[aria-pressed='true'] .chip-nota {
+  color: var(--sobre-hielo);
+}
+.chip[aria-disabled='true'] {
+  border-color: var(--linea);
+  background: var(--noche-800);
+  color: var(--texto-3);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.chip[aria-disabled='true'] .chip-nota {
+  color: var(--error);
+}
+
+/* ---------------------------------------------------------------- Stepper de cantidad */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+  padding: 1px;
+  border: 1px solid var(--borde-control);
+  border-radius: var(--radio-pill);
+}
+.stepper-boton {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texto);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 160ms ease,
+    opacity 160ms ease,
+    transform 120ms ease;
+}
+.stepper-boton:hover,
+.stepper-boton[data-muestra~='hover'] {
+  background: var(--noche-700);
+}
+.stepper-boton:active {
+  transform: scale(0.94);
+}
+.stepper-boton:disabled {
+  background: transparent;
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+.stepper-valor {
+  min-width: 3ch;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.stepper-limite {
+  margin: var(--e-2) 0 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--texto-2);
+}
+
+/* ---------------------------------------------------------------- Interruptor dispositivo / caja */
+.interruptor-foto {
+  display: inline-flex;
+  gap: var(--e-1);
+  padding: 3px;
+  border: 1px solid var(--borde-control);
+  border-radius: var(--radio-pill);
+}
+.interruptor-foto button {
+  min-height: 44px;
+  padding: 0 var(--e-4);
+  border: 0;
+  border-radius: var(--radio-pill);
+  background: transparent;
+  color: var(--texto-2);
+  font: 600 1rem/1 var(--font-texto);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+.interruptor-foto button:hover,
+.interruptor-foto button[data-muestra~='hover'] {
+  color: var(--texto);
+}
+.interruptor-foto button[aria-pressed='true'] {
+  background: var(--hielo);
+  color: var(--sobre-hielo);
+}
+/* Fotos apiladas para el fundido cruzado (cruzar() de js/motion.js); la segunda empieza oculta */
+.foto-doble {
+  display: grid;
+}
+.foto-doble > * {
+  grid-area: 1 / 1;
+}
+.foto-doble > :nth-child(2) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ---------------------------------------------------------------- Tarjeta de producto */
+.tarjeta-producto {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: var(--e-1);
+  padding: var(--e-3) var(--e-3) var(--e-4);
+  overflow: hidden;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-m);
+  background: var(--noche-800);
+  box-shadow: var(--elev-1);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+/* Piso de luz del producto bajo la foto (margin-top en % del ancho: queda bajo la foto cuadrada) */
+.tarjeta-producto::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  aspect-ratio: 5 / 1;
+  margin-top: 74%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--glow) 55%, transparent), transparent);
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+.tarjeta-producto:hover,
+.tarjeta-producto[data-muestra~='hover'] {
+  background: var(--noche-700);
+}
+.tarjeta-producto:hover::before,
+.tarjeta-producto[data-muestra~='hover']::before {
+  opacity: 1;
+}
+/* Tarjeta seleccionada: borde de 1 px con el glow del producto */
+.tarjeta-producto[data-activa='true'] {
+  border-color: var(--glow);
+}
+.tarjeta-foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 46px color-mix(in oklab, var(--glow) 38%, transparent));
+}
+.tarjeta-marca {
+  margin: var(--e-2) 0 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--texto-2);
+}
+.tarjeta-nombre {
+  margin: 0;
+}
+/* El enlace del nombre cubre toda la tarjeta; los botones quedan por encima */
+.tarjeta-nombre a {
+  color: inherit;
+  text-decoration: none;
+}
+.tarjeta-nombre a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.tarjeta-producto .boton {
+  position: relative;
+  z-index: 1;
+}
+.tarjeta-precio {
+  margin: var(--e-2) 0 0;
+}
+.tarjeta-mayor {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--texto-2);
+}
+.tarjeta-agotado {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--error);
+}
+.tarjeta-producto[data-agotado='true'] .tarjeta-foto {
+  opacity: 0.5;
+}
+
+/* ---------------------------------------------------------------- Ficha destacada (hero) */
+.ficha {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: var(--e-1) var(--e-5);
+  min-width: min(100%, 360px);
+  padding: var(--e-4) var(--e-4) var(--e-4) var(--e-5);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-m);
+  background: color-mix(in oklab, var(--noche-900) 82%, transparent);
+  box-shadow: var(--elev-1);
+}
+.ficha-marca {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--texto-2);
+}
+.ficha-nombre {
+  margin: 0;
+}
+.ficha-precio {
+  margin: var(--e-1) 0 0;
+}
+.ficha-precio span {
+  font-family: var(--font-texto);
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--texto-2);
+}
+.ficha .boton {
+  grid-row: 2 / 4;
+  grid-column: 2;
+}
+
+/* ---------------------------------------------------------------- Aviso en línea */
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e-3);
+  padding: var(--e-3) var(--e-4);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-m);
+  background: var(--noche-800);
+  color: var(--texto);
+  line-height: 1.5;
+}
+.aviso > .icono {
+  margin-top: 2px;
+}
+.aviso p {
+  margin: 0;
+}
+.aviso[data-tipo='exito'] {
+  border-color: color-mix(in oklab, var(--exito) 45%, var(--linea));
+}
+.aviso[data-tipo='exito'] > .icono {
+  color: var(--exito);
+}
+.aviso[data-tipo='aviso'] {
+  border-color: color-mix(in oklab, var(--aviso) 45%, var(--linea));
+}
+.aviso[data-tipo='aviso'] > .icono {
+  color: var(--aviso);
+}
+.aviso[data-tipo='error'] {
+  border-color: color-mix(in oklab, var(--error) 45%, var(--linea));
+}
+.aviso[data-tipo='error'] > .icono {
+  color: var(--error);
+}
+
+/* ---------------------------------------------------------------- Esqueleto (brillo por opacidad, no por posición) */
+.esqueleto {
+  display: block;
+  min-height: 1em;
+  border-radius: var(--radio-s);
+  background: var(--noche-800);
+  animation: latir 1.2s ease-in-out infinite alternate;
+}
+.esqueleto-foto {
+  aspect-ratio: 1;
+  border-radius: var(--radio-m);
+}
+.esqueleto-linea {
+  height: 14px;
+}
+.esqueleto-titulo {
+  width: 70%;
+  height: 24px;
+}
+/* Dentro de una tarjeta (fondo --noche-800) los bloques usan la superficie elevada para verse */
+.tarjeta-producto .esqueleto {
+  background: var(--noche-700);
+}
+@keyframes latir {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------------------------------------------------------------- Barra de progreso (Compra 5+) */
+.barra-progreso {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radio-pill);
+  background: var(--noche-700);
+}
+.barra-progreso-relleno {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--hielo);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: background-color 160ms ease;
+}
+.barra-progreso-completa .barra-progreso-relleno {
+  background: var(--exito);
+}
+
+/* ---------------------------------------------------------------- Toast */
+.toasts {
+  position: fixed;
+  z-index: 900;
+  inset: auto var(--e-4) calc(var(--e-4) + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--e-2);
+  pointer-events: none;
+}
+/* Con contenedor: no choca con el #toast viejo de parciales/globales.html mientras exista tienda.css */
+.toasts > .toast {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  max-width: min(420px, 100%);
+  padding: var(--e-3) var(--e-4);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-m);
+  background: var(--noche-800);
+  box-shadow: var(--elev-2);
+  color: var(--texto);
+  line-height: 1.45;
+  pointer-events: auto;
+}
+.toasts > .toast[data-tipo='exito'] > .icono {
+  color: var(--exito);
+}
+.toasts > .toast[data-tipo='error'] > .icono {
+  color: var(--error);
+}
+@media (min-width: 768px) {
+  .toasts {
+    inset: auto var(--e-5) var(--e-5) auto;
+    align-items: flex-end;
+  }
+}
+/* Respaldo sin GSAP (js/motion.js agrega estas clases si no cargó) */
+.toasts > .toast-css {
+  animation: toast-entra 0.32s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.toasts > .toast-css-sale {
+  animation: toast-sale 0.18s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+@keyframes toast-entra {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes toast-sale {
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------------------------------------------------------------- Modal sobre <dialog> */
+.modal {
+  width: min(480px, calc(100vw - 2 * var(--e-4)));
+  max-height: calc(100dvh - 2 * var(--e-4));
+  padding: var(--e-5);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-l);
+  background: var(--noche-800);
+  box-shadow: var(--elev-2);
+  color: var(--texto);
+}
+.modal::backdrop {
+  background: rgb(3 7 13 / 0.72);
+}
+.modal[open]::backdrop {
+  animation: fundido-entra 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.modal[data-cerrando]::backdrop {
+  animation: fundido-sale 0.35s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+.modal-titulo {
+  margin: 0 0 var(--e-3);
+}
+.modal p {
+  margin: 0 0 var(--e-4);
+  color: var(--texto-2);
+  text-wrap: pretty;
+}
+.modal-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--e-3);
+  margin-top: var(--e-5);
+}
+/* Respaldo sin GSAP */
+.modal-css[open] {
+  animation: modal-entra 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+}
+@keyframes modal-entra {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+}
+@keyframes fundido-entra {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fundido-sale {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .boton,
+  .stepper-boton {
+    transition-property: background-color, border-color, color, opacity;
+  }
+  .boton:active,
+  .boton-icono:active,
+  .stepper-boton:active,
+  .boton[data-muestra~='activo'],
+  .boton-icono[data-muestra~='activo'] {
+    transform: none;
+  }
+  /* El spinner sigue indicando que algo carga, más lento */
+  .boton[aria-busy='true']::after {
+    animation-duration: 1.6s;
+  }
+  .esqueleto {
+    animation: none;
+    opacity: 0.75;
+  }
+  .toasts > .toast-css,
+  .toasts > .toast-css-sale,
+  .modal-css[open] {
+    animation-name: fundido-entra;
+    animation-duration: 0.15s;
+  }
+  .toasts > .toast-css-sale {
+    animation-name: fundido-sale;
+  }
+  .modal[open]::backdrop,
+  .modal[data-cerrando]::backdrop {
+    animation-duration: 0.15s;
+  }
+}
+
+/* WhatsApp flotante (DESIGN.md §9, ADR-031). Se oculta donde compite con la acción principal. */
+.whatsapp-flotante {
+  position: fixed;
+  z-index: 35;
+  right: max(var(--e-4), env(safe-area-inset-right, 0px));
+  bottom: calc(var(--e-4) + env(safe-area-inset-bottom, 0px));
+  width: 56px;
+  height: 56px;
+  min-height: 56px;
+  padding: 0;
+  box-shadow: var(--elev-1);
+  transition:
+    opacity 160ms ease,
+    visibility 0s,
+    background-color 160ms ease,
+    transform 120ms ease;
+}
+.whatsapp-flotante .icono {
+  width: 28px;
+  height: 28px;
+}
+#orderWhatsApp .icono {
+  margin-right: var(--e-2);
+}
+body:has([data-prueba='form-pedido']) .whatsapp-flotante,
+body:has(dialog[open]) .whatsapp-flotante,
+body:has(.searchbox.open) .whatsapp-flotante,
+body:has(#nebluaAgeGate:not([hidden])) .whatsapp-flotante {
+  display: none;
+}
+/* En el hero del inicio descansa: taparía los botones o la ficha. La cabecera conserva su ícono. */
+@media (max-width: 1439px) {
+  .flotante-en-reposo .whatsapp-flotante {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 160ms ease,
+      visibility 0s linear 160ms;
+  }
+}
+@media (max-width: 767px) {
+  body:has(.whatsapp-flotante:not([hidden])) .toasts {
+    bottom: calc(var(--e-4) + 56px + var(--e-3) + env(safe-area-inset-bottom, 0px));
+  }
+  body:has(.barra-agregar-visible) .whatsapp-flotante {
+    bottom: calc(var(--e-4) + 72px + env(safe-area-inset-bottom, 0px));
+  }
+  body:has(.barra-agregar-visible):has(.whatsapp-flotante:not([hidden])) .toasts {
+    bottom: calc(var(--e-4) + 72px + 56px + var(--e-3) + env(safe-area-inset-bottom, 0px));
+  }
+}

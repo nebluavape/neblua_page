@@ -1,0 +1,359 @@
+/* Página de producto /producto/<slug> (Fase 2, TASK-007): DESIGN.md §12.3, §5 (glow), §7 (neblina, aquí quieta) y
+   §9 (chips, stepper, interruptor). Solo tokens de color; el único color saturado es el --glow del producto, que pone
+   js/tienda/paginas/producto.js en línea sobre .producto. Sin JS de movimiento en la escena. */
+
+.producto-pagina {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--e-4) clamp(16px, 4vw, 40px) var(--e-9);
+}
+
+.producto-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 44px;
+  margin-bottom: var(--e-3);
+}
+.producto-volver .icono {
+  width: 20px;
+  height: 20px;
+}
+
+.producto-no-encontrado {
+  display: grid;
+  justify-items: start;
+  gap: var(--e-4);
+  padding: var(--e-8) 0;
+}
+.producto-no-encontrado p {
+  margin: 0;
+  color: var(--texto-2);
+}
+.producto-error {
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: var(--e-5);
+}
+.producto-no-encontrado[hidden],
+.producto-error[hidden],
+.producto[hidden] {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- Escena: neblina quieta, foto y piso */
+.producto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'escena'
+    'interruptor'
+    'info';
+  gap: var(--e-4);
+}
+.producto-escena {
+  grid-area: escena;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: end center;
+  min-height: clamp(260px, 38svh, 340px);
+  padding: var(--e-5) var(--e-4) var(--e-6);
+  overflow: hidden;
+  border-radius: var(--radio-l);
+}
+.neblina {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(120% 70% at 50% 110%, var(--noche-800), var(--noche-950) 70%);
+}
+/* Estratos de niebla (no manchas): quietos, a la opacidad de la versión reducida del hero */
+.capa {
+  position: absolute;
+  left: -30%;
+  width: 160%;
+  border-radius: 50%;
+  opacity: 0.75;
+}
+.capa-1 {
+  top: 30%;
+  height: 34%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--glow) 42%, transparent), transparent);
+}
+.capa-2 {
+  top: 12%;
+  height: 26%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--hielo) 16%, transparent), transparent);
+}
+.capa-3 {
+  top: 48%;
+  height: 30%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--azul-hondo) 34%, transparent), transparent);
+}
+.capa-4 {
+  top: 66%;
+  height: 22%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--glow) 26%, transparent), transparent);
+}
+.capa-5 {
+  top: 2%;
+  left: -10%;
+  width: 120%;
+  height: 20%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--azul-hondo) 22%, transparent), transparent);
+}
+/* Una sola luz, la del producto: sin el humo del hero, los estratos fríos se veían como franjas */
+.capa-2,
+.capa-3,
+.capa-5 {
+  display: none;
+}
+.capa-1 {
+  top: 14%;
+  left: 6%;
+  width: 88%;
+  height: 68%;
+}
+.capa-4 {
+  top: 58%;
+  left: 14%;
+  width: 72%;
+  height: 34%;
+}
+/* Grano estático para que los degradados no se vean digitales */
+.neblina::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.producto-fotos {
+  position: relative;
+  z-index: 2;
+  width: min(62%, 240px);
+}
+.producto-foto {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 46px color-mix(in oklab, var(--glow) 38%, transparent));
+}
+/* La foto de la caja es rectangular y con fondo propio: sin glow, centrada y con el radio de las tarjetas */
+.producto-foto-caja {
+  align-self: center;
+  aspect-ratio: auto;
+  border-radius: var(--radio-m);
+  filter: none;
+}
+/* Sin src (antes de conocer el producto) no se pinta nada, ni el ícono de imagen rota */
+.producto-foto:not([src]) {
+  visibility: hidden;
+}
+.piso {
+  position: absolute;
+  bottom: var(--e-5);
+  left: 50%;
+  width: min(80%, 560px);
+  height: 72px;
+  translate: -50% 38%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--glow) 55%, transparent), transparent);
+  opacity: 0.8;
+}
+
+.producto-interruptor {
+  grid-area: interruptor;
+  justify-self: center;
+}
+
+/* ---------------------------------------------------------------- Información y compra */
+.producto-info {
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+  min-width: 0;
+}
+.producto-marca {
+  margin: 0;
+  color: var(--texto-2);
+  font-weight: 500;
+}
+.producto-titular {
+  display: grid;
+  gap: var(--e-2);
+}
+.producto-precio {
+  margin: 0;
+  font-size: 1.75rem;
+}
+.producto-campo {
+  display: grid;
+  gap: var(--e-2);
+}
+.producto-etiqueta {
+  margin: 0;
+  font-weight: 600;
+}
+.producto-sabores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+.producto-sabores .chip {
+  text-align: left;
+}
+.producto-campo .stepper {
+  justify-self: start;
+}
+.producto-campo .stepper-limite {
+  margin: 0;
+}
+.producto-agregar {
+  margin-top: var(--e-2);
+}
+.producto-sin-stock {
+  margin: calc(var(--e-2) * -1) 0 0;
+  color: var(--texto-2);
+  font-weight: 600;
+}
+.producto-mayor {
+  margin: 0;
+}
+.producto-descripcion {
+  display: grid;
+  gap: var(--e-3);
+  max-width: 65ch;
+  margin-top: var(--e-3);
+  padding-top: var(--e-5);
+  border-top: 1px solid var(--linea);
+}
+.producto-descripcion p {
+  margin: 0;
+}
+.producto-descripcion .cuerpo-l {
+  color: var(--texto-2);
+}
+.producto-ficha {
+  display: grid;
+  gap: var(--e-3);
+  max-width: 65ch;
+}
+.producto-ficha h2,
+.producto-ficha p {
+  margin: 0;
+}
+.producto-ficha-lista {
+  display: grid;
+  gap: var(--e-2);
+  margin: var(--e-3) 0 0;
+}
+.producto-ficha-lista div {
+  display: grid;
+  grid-template-columns: minmax(96px, 9rem) 1fr;
+  gap: var(--e-3);
+  padding-bottom: var(--e-2);
+  border-bottom: 1px solid var(--linea);
+}
+.producto-ficha-lista dt {
+  color: var(--texto-3);
+}
+.producto-ficha-lista dd {
+  margin: 0;
+  color: var(--texto-2);
+  overflow-wrap: anywhere;
+}
+.producto-nicotina {
+  color: var(--texto-2);
+}
+
+/* Mientras carga site-config: esqueleto en lugar de los datos */
+.producto-cargando {
+  display: grid;
+  gap: var(--e-3);
+}
+.producto-cargando .esqueleto-linea {
+  width: 40%;
+}
+.producto[data-estado='cargando'] .producto-info > :not(.producto-cargando) {
+  display: none;
+}
+.producto[data-estado='listo'] .producto-cargando {
+  display: none;
+}
+/* Mientras carga, el interruptor y la ficha guardan su sitio: sin saltos (CLS) cuando llega el catálogo */
+.producto[data-estado='cargando'] .producto-interruptor {
+  visibility: hidden;
+}
+@media (max-width: 767px) {
+  .producto[data-estado='cargando'] .producto-info {
+    min-height: 720px;
+  }
+}
+
+/* ---------------------------------------------------------------- Barra fija inferior (solo móvil) */
+.barra-agregar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .producto-pagina {
+    padding-bottom: calc(var(--e-8) + 72px + env(safe-area-inset-bottom, 0px));
+  }
+  .barra-agregar {
+    display: block;
+    position: fixed;
+    z-index: 30;
+    inset: auto 0 0;
+    padding: var(--e-3) clamp(16px, 4vw, 40px) calc(var(--e-3) + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--linea);
+    background: color-mix(in oklab, var(--noche-900) 92%, transparent);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 160ms ease,
+      visibility 0s linear 160ms;
+  }
+  .barra-agregar-visible {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 160ms ease;
+  }
+  /* Los avisos quedan por encima de la barra cuando está visible */
+  body:has(.barra-agregar-visible) .toasts {
+    bottom: calc(var(--e-4) + 72px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ---------------------------------------------------------------- Escritorio: escena a la izquierda, compra a la derecha */
+@media (min-width: 900px) {
+  .producto {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'escena info'
+      'interruptor info';
+    grid-template-rows: auto 1fr;
+    column-gap: var(--e-8);
+    row-gap: var(--e-4);
+    align-items: start;
+  }
+  .producto-escena {
+    min-height: clamp(460px, 68svh, 620px);
+  }
+  .producto-fotos {
+    width: min(72%, 440px);
+  }
+  .producto-info {
+    padding-top: var(--e-5);
+  }
+  .producto-titular {
+    display: grid;
+    gap: var(--e-3);
+  }
+}

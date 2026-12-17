@@ -1,0 +1,38 @@
+# Se publica SOLO dist/ (lista explícita en scripts/build.mjs): nunca docs, tests, código de funciones,
+# reportes de Playwright ni archivos .env. En local, `npm run dev` construye dist/ (páginas ensambladas
+# desde paginas/ y parciales/), lo vigila y arranca `netlify dev` sobre dist/.
+[build]
+  publish = "dist"
+  command = "npm run build"
+
+[dev]
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/.netlify/functions/*"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+
+
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+    Referrer-Policy = "no-referrer"

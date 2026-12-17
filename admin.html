@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>NEBLUA VAPE · Administración privada</title>
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <header>
+      <div class="marca">
+        <img
+          src="assets/marca/logo-cabecera-1x.webp"
+          srcset="assets/marca/logo-cabecera-1x.webp 1x, assets/marca/logo-cabecera-2x.webp 2x"
+          width="74"
+          height="48"
+          alt="NEBLUA VAPE"
+          decoding="async"
+        />
+        <small>Panel de operación</small>
+      </div>
+      <div class="row">
+        <span id="who" class="pill">Sin sesión</span>
+        <button id="logout" class="ghost hidden" type="button">Salir</button>
+        <a class="ghost enlace ver-tienda" href="/">Ver tienda</a>
+      </div>
+    </header>
+    <main>
+      <section id="login" class="panel login">
+        <img
+          class="login-logo"
+          src="assets/marca/logo-grande-1x.webp"
+          srcset="assets/marca/logo-grande-1x.webp 1x, assets/marca/logo-grande-2x.webp 2x"
+          width="148"
+          height="96"
+          alt="NEBLUA VAPE"
+          decoding="async"
+        />
+        <h1>Administración privada</h1>
+        <p class="muted">
+          Acceso exclusivo para el personal autorizado. Las operaciones se guardan en Netlify Blobs cuando el sitio está
+          correctamente configurado.
+        </p>
+        <form id="loginForm">
+          <label class="field">Usuario<input id="username" value="principal" autocomplete="username" required /></label>
+          <label class="field"
+            >Contraseña privada<input
+              id="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              minlength="14"
+          /></label>
+          <div class="actions"><button class="primary" type="submit">Entrar al panel</button></div>
+        </form>
+        <p id="loginMessage" class="muted" aria-live="polite"></p>
+        <p class="tiny muted">
+          No existe contraseña de demostración para operaciones reales. Configura las credenciales en Netlify.
+        </p>
+      </section>
+      <section id="app" hidden>
+        <h1>Centro de control</h1>
+        <p id="lastSync" class="muted">Cargando datos…</p>
+        <nav id="nav" class="nav" aria-label="Secciones"></nav>
+        <div id="view" class="panel" aria-live="polite"></div>
+      </section>
+      <dialog id="editor" aria-labelledby="editorTitulo"></dialog>
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    </main>
+    <script type="module" src="js/admin/app.js"></script>
+  </body>
+</html>

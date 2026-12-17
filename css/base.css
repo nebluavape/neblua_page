@@ -1,0 +1,220 @@
+/* Base de la tienda (Fase 2, TASK-002): fuentes, tokens de DESIGN.md, reset, tipografía y utilidades.
+   Se carga antes que cualquier otro CSS. Los colores solo se definen en :root. */
+
+/* Fuentes autoalojadas (subconjunto latino) */
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fuentes/chakra-petch-600-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fuentes/chakra-petch-700-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fuentes/dm-sans-variable-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Fallbacks con métricas ajustadas (medidas contra Arial) para evitar saltos al cargar */
+@font-face {
+  font-family: 'Chakra Petch Fallback';
+  src: local('Arial');
+  size-adjust: 94.3%;
+  ascent-override: 105%;
+  descent-override: 32.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'DM Sans Fallback';
+  src: local('Arial');
+  size-adjust: 104.5%;
+  ascent-override: 94.7%;
+  descent-override: 29.7%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* Color (DESIGN.md §2.1) */
+  --noche-950: #03070d;
+  --noche-900: #050b14;
+  --noche-800: #0a1626;
+  --noche-700: #0f2034;
+  --linea: #1d3550;
+  --borde-control: #46698c;
+  --texto: #eef6ff;
+  --texto-2: #a7bccf;
+  --texto-3: #7d93a8;
+  --hielo: #9feaff;
+  --hielo-hover: #c4f2ff;
+  --sobre-hielo: #04121f;
+  --azul-hondo: #1d3dff;
+  --exito: #5be3a1;
+  --aviso: #ffb454;
+  --error: #ff7a8a;
+  --whatsapp: #25d366;
+  --glow: #9feaff;
+
+  /* Espaciado, escala de 4 px (§4) */
+  --e-1: 4px;
+  --e-2: 8px;
+  --e-3: 12px;
+  --e-4: 16px;
+  --e-5: 24px;
+  --e-6: 32px;
+  --e-7: 48px;
+  --e-8: 64px;
+  --e-9: 96px;
+  --e-10: 128px;
+
+  /* Radios y elevación (§5) */
+  --radio-s: 8px;
+  --radio-m: 14px;
+  --radio-l: 22px;
+  --radio-pill: 999px;
+  --elev-1: 0 18px 40px -18px rgb(0 0 0 / 0.7);
+  --elev-2: 0 30px 80px -20px rgb(0 0 0 / 0.8);
+
+  /* Tipografía (§3) */
+  --font-display: 'Chakra Petch', 'Chakra Petch Fallback', sans-serif;
+  --font-texto: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif;
+  --display-peso: 700;
+  --display-tracking: -0.035em;
+  /* "ATMÓSFERA." mide 6,01 em en Chakra Petch 700: el tamaño sale del ancho útil para no partirla nunca */
+  --hero-titulo: clamp(2.5rem, calc((100vw - 2rem) / 6.3), 11rem);
+  --hero-alto-linea: 0.9;
+
+  color-scheme: dark;
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--noche-900);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: var(--linea) var(--noche-900);
+}
+body {
+  margin: 0;
+  background: var(--noche-900);
+  color: var(--texto);
+  font: 400 1rem/1.5 var(--font-texto);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+::selection {
+  background: var(--hielo);
+  color: var(--sobre-hielo);
+}
+
+/* Foco común (§8) */
+:focus-visible {
+  outline: 2px solid var(--hielo);
+  outline-offset: 3px;
+}
+
+/* Tipografía (§3.2). Display siempre en mayúsculas con text-wrap: balance. */
+.display-xl,
+.display-l,
+.display-m,
+.display-s {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-peso);
+  letter-spacing: var(--display-tracking);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.display-xl {
+  font-size: var(--hero-titulo);
+  line-height: var(--hero-alto-linea);
+}
+.display-l {
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  line-height: 0.92;
+}
+.display-m {
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  line-height: 0.95;
+}
+.display-s {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.precio {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.cuerpo-l {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+/* Clase "pequeño" escrita sin la ñ en el selector (.pequeno) por compatibilidad */
+.pequeno {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+/* Utilidades */
+[hidden] {
+  display: none !important;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,234 @@
+/* Página /pedido (Fase 2, TASK-009): DESIGN.md §8 y §12.5. Solo tokens de color; campos, botones y avisos vienen de
+   css/componentes.css. */
+
+.pedido {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--e-6) clamp(16px, 4vw, 40px) var(--e-8);
+}
+.pedido [hidden] {
+  display: none;
+}
+.pedido-cabecera {
+  max-width: 70ch;
+  margin-bottom: var(--e-6);
+}
+.pedido-cabecera p {
+  margin: var(--e-4) 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--texto-2);
+  text-wrap: pretty;
+}
+.pedido-vacio {
+  display: grid;
+  justify-items: start;
+  gap: var(--e-4);
+}
+.pedido-vacio p {
+  margin: 0;
+  color: var(--texto-2);
+}
+.pedido-rejilla {
+  display: grid;
+  gap: var(--e-6);
+}
+.pedido-nota {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--texto-2);
+  text-wrap: pretty;
+}
+
+/* ---------------------------------------------------------------- Resumen */
+.pedido-resumen {
+  padding: var(--e-4);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-m);
+  background: var(--noche-800);
+  box-shadow: var(--elev-1);
+}
+.pedido-resumen summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pedido-resumen summary {
+  list-style: none;
+}
+.pedido-resumen summary::-webkit-details-marker {
+  display: none;
+}
+.pedido-resumen summary strong {
+  margin-left: auto;
+}
+.pedido-resumen summary .icono {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--texto-2);
+}
+.pedido-resumen details[open] summary .icono {
+  transform: rotate(90deg);
+}
+.pedido-resumen details > * + * {
+  margin-top: var(--e-3);
+}
+.pedido-linea {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  padding-block: var(--e-2);
+}
+.pedido-linea + .pedido-linea {
+  border-top: 1px solid var(--linea);
+}
+.pedido-linea-foto {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+.pedido-linea-texto {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.pedido-linea-texto small {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--texto-2);
+}
+.pedido-linea-precio {
+  flex: none;
+}
+.pedido-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e-3);
+  padding-top: var(--e-3);
+  border-top: 1px solid var(--linea);
+}
+.pedido-total .precio {
+  font-size: 1.75rem;
+}
+
+/* ---------------------------------------------------------------- Formulario */
+.pedido-formulario {
+  display: grid;
+  gap: var(--e-5);
+  min-width: 0;
+}
+.pedido-campos,
+.pedido-casillas {
+  display: grid;
+  align-items: start;
+  gap: var(--e-4);
+}
+.pedido-casilla label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e-3);
+  min-height: 44px;
+  cursor: pointer;
+}
+.pedido-casilla input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--hielo);
+}
+.pedido-casilla small {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--texto-2);
+}
+.pedido-casilla a {
+  color: var(--texto);
+}
+.pedido-casilla a:hover {
+  color: var(--hielo);
+}
+.pedido-turnstile {
+  display: flex;
+  justify-content: center;
+}
+.pedido-enviar {
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------- Confirmación */
+.pedido-creado {
+  display: grid;
+  gap: var(--e-4);
+  max-width: 640px;
+  margin: 0 auto;
+}
+.pedido-creado p {
+  margin: 0;
+}
+.pedido-seguir {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  justify-self: start;
+}
+.pedido-creado-estado {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  font-weight: 600;
+  color: var(--exito);
+}
+.pedido-codigo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+}
+.pedido-codigo .display-m {
+  overflow-wrap: anywhere;
+}
+.pedido-codigo .icono {
+  margin-right: var(--e-2);
+}
+.pedido-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 56px;
+}
+
+@media (min-width: 900px) {
+  .pedido {
+    padding-bottom: var(--e-9);
+  }
+  .pedido-rejilla {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    align-items: start;
+    gap: var(--e-8);
+  }
+  .pedido-resumen {
+    position: sticky;
+    top: calc(var(--alto-cabecera) + var(--e-4));
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .pedido-formulario {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .pedido-campos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

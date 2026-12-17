@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- @parcial cabeza -->
+    <link rel="stylesheet" href="/css/paginas/mayoristas.css" />
+    <title>Compra 5+ por mayor | NEBLUA VAPE</title>
+    <meta
+      name="description"
+      content="Precios especiales desde 5 unidades de la misma referencia, en sabores surtidos. Solo mayores de 18."
+    />
+  </head>
+  <body>
+    <!-- @parcial cabecera -->
+    <main class="mayor" id="promociones" aria-labelledby="mayorTitulo">
+      <header class="mayor-cabecera">
+        <h1 class="display-l" id="mayorTitulo">Compra 5+</h1>
+        <p class="mayor-reglas">
+          Precio por mayor desde 5 unidades de la misma referencia, en sabores surtidos según disponibilidad. Si quieres
+          elegir sabores específicos, escríbenos por WhatsApp.
+        </p>
+        <p class="mayor-reglas">El catálogo normal mantiene su precio habitual, incluso si agregas cinco.</p>
+      </header>
+      <div class="mayor-lista" id="mayorLista">
+        <span class="esqueleto mayor-esqueleto"></span>
+        <span class="esqueleto mayor-esqueleto"></span>
+        <span class="esqueleto mayor-esqueleto"></span>
+      </div>
+      <template id="tpl-compra5">
+        <article class="mayor-tarjeta">
+          <figure class="mayor-foto-caja">
+            <img class="mayor-foto" src="" alt="" width="1448" height="1086" loading="lazy" decoding="async" />
+            <figcaption class="mayor-foto-nota">Imagen editada · presentación de referencia</figcaption>
+          </figure>
+          <div class="mayor-contenido">
+            <p class="mayor-marca"></p>
+            <h2 class="display-s mayor-nombre"></h2>
+            <p class="mayor-agotado" hidden>Agotado</p>
+            <p class="mayor-precio">
+              <span class="precio mayor-precio-valor"></span> c/u
+              <span class="mayor-precio-normal" hidden>normal <s></s></span>
+            </p>
+            <p class="mayor-descripcion" hidden></p>
+            <p class="mayor-surtido">Sabores surtidos según disponibilidad.</p>
+            <div class="mayor-cantidad">
+              <span>Unidades</span>
+              <div class="stepper" role="group">
+                <button class="stepper-boton" type="button" data-paso="-1"></button>
+                <output class="stepper-valor" aria-live="polite">5</output>
+                <button class="stepper-boton" type="button" data-paso="1"></button>
+              </div>
+            </div>
+            <p class="mayor-validacion" aria-live="polite"></p>
+            <div class="mayor-acciones">
+              <p class="precio mayor-total">$0</p>
+              <button type="button" class="boton boton-primario" data-bulk-add data-prueba="agregar">
+                Agregar 5 al carrito
+              </button>
+            </div>
+          </div>
+        </article>
+      </template>
+      <section class="mayor-cotizar" id="cotizar-mayor" data-whatsapp-box aria-labelledby="cotizarTitulo" hidden>
+        <div>
+          <h2 class="display-m" id="cotizarTitulo">¿Sabores específicos o varias referencias?</h2>
+          <p>
+            Cuéntanos qué marcas, sabores y cantidades necesitas. Te respondemos directamente por WhatsApp con una
+            cotización.
+          </p>
+        </div>
+        <a
+          class="boton boton-whatsapp"
+          data-whatsapp="Hola, NEBLUA VAPE. Quiero cotizar un pedido al por mayor (Compra 5+) con sabores específicos o varias referencias. ¿Me ayudan con precios y disponibilidad?"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><span data-icono="whatsapp"></span>Cotizar mi pedido al por mayor</a
+        >
+      </section>
+      <p class="mayor-nota">
+        <b>Importante:</b> los precios especiales se aplican al seleccionar al menos 5 unidades de la misma referencia
+        desde «Compra 5+». Mezclar referencias distintas no activa automáticamente el precio especial. Las fotografías
+        de presentación son ilustrativas y pueden estar editadas; algunas cajas de fábrica contienen 10 unidades, y los
+        pedidos surtidos pueden prepararse con productos de diferentes cajas. El envío no está incluido. La compra está
+        sujeta a disponibilidad y verificación de edad. La solicitud se registra en línea; ningún pago se verifica
+        automáticamente.
+      </p>
+    </main>
+    <!-- @parcial pie -->
+    <!-- @parcial globales -->
+    <!-- @parcial carrito -->
+    <script type="module" src="/js/tienda/paginas/mayoristas.js"></script>
+  </body>
+</html>

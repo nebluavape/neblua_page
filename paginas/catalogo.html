@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- @parcial cabeza -->
+    <link rel="stylesheet" href="/css/paginas/catalogo.css" />
+    <title>Catálogo | NEBLUA VAPE</title>
+    <meta
+      name="description"
+      content="Todas las referencias de NEBLUA VAPE con sabores, precios y disponibilidad. Solo mayores de 18."
+    />
+  </head>
+  <body>
+    <!-- @parcial cabecera -->
+    <main class="catalogo">
+      <header class="catalogo-cabecera">
+        <h1 class="display-l">Catálogo</h1>
+        <p class="catalogo-contador" id="catalogo-contador" aria-live="polite"></p>
+      </header>
+
+      <form class="catalogo-filtros" id="catalogo-filtros" role="search" aria-label="Filtrar el catálogo" novalidate>
+        <div class="campo">
+          <label for="catalogo-buscar">Busca marca, modelo o sabor</label>
+          <div class="catalogo-buscador">
+            <span data-icono="buscar"></span>
+            <input
+              id="catalogo-buscar"
+              name="q"
+              type="search"
+              autocomplete="off"
+              enterkeyhint="search"
+              maxlength="60"
+              disabled
+            />
+          </div>
+        </div>
+        <div class="catalogo-grupo" role="group" aria-labelledby="catalogo-g-marca">
+          <span class="campo-etiqueta" id="catalogo-g-marca">Marca</span>
+          <div class="catalogo-chips" id="catalogo-chips-marca"></div>
+        </div>
+        <div class="catalogo-grupo" role="group" aria-labelledby="catalogo-g-puffs">
+          <span class="campo-etiqueta" id="catalogo-g-puffs">Puffs</span>
+          <div class="catalogo-chips" id="catalogo-chips-puffs"></div>
+        </div>
+        <button class="boton boton-secundario catalogo-limpiar" id="catalogo-limpiar" type="button" hidden>
+          Limpiar filtros
+        </button>
+      </form>
+
+      <noscript>
+        <p class="aviso" data-tipo="aviso">El catálogo necesita JavaScript para cargar las referencias.</p>
+      </noscript>
+
+      <div id="catalogo-estado" aria-live="polite"></div>
+      <!-- Para el esquema de encabezados: las tarjetas usan h3 -->
+      <h2 class="sr-only">Referencias</h2>
+      <div class="catalogo-rejilla" id="catalogo-rejilla" aria-busy="true">
+        <article class="tarjeta-producto" aria-hidden="true">
+          <span class="esqueleto esqueleto-foto"></span>
+          <span class="esqueleto esqueleto-linea" style="width: 50%"></span>
+          <span class="esqueleto esqueleto-titulo"></span>
+          <span class="esqueleto esqueleto-linea" style="width: 35%"></span>
+        </article>
+        <article class="tarjeta-producto" aria-hidden="true">
+          <span class="esqueleto esqueleto-foto"></span>
+          <span class="esqueleto esqueleto-linea" style="width: 50%"></span>
+          <span class="esqueleto esqueleto-titulo"></span>
+          <span class="esqueleto esqueleto-linea" style="width: 35%"></span>
+        </article>
+        <article class="tarjeta-producto" aria-hidden="true">
+          <span class="esqueleto esqueleto-foto"></span>
+          <span class="esqueleto esqueleto-linea" style="width: 50%"></span>
+          <span class="esqueleto esqueleto-titulo"></span>
+          <span class="esqueleto esqueleto-linea" style="width: 35%"></span>
+        </article>
+        <article class="tarjeta-producto" aria-hidden="true">
+          <span class="esqueleto esqueleto-foto"></span>
+          <span class="esqueleto esqueleto-linea" style="width: 50%"></span>
+          <span class="esqueleto esqueleto-titulo"></span>
+          <span class="esqueleto esqueleto-linea" style="width: 35%"></span>
+        </article>
+        <article class="tarjeta-producto" aria-hidden="true">
+          <span class="esqueleto esqueleto-foto"></span>
+          <span class="esqueleto esqueleto-linea" style="width: 50%"></span>
+          <span class="esqueleto esqueleto-titulo"></span>
+          <span class="esqueleto esqueleto-linea" style="width: 35%"></span>
+        </article>
+        <article class="tarjeta-producto" aria-hidden="true">
+          <span class="esqueleto esqueleto-foto"></span>
+          <span class="esqueleto esqueleto-linea" style="width: 50%"></span>
+          <span class="esqueleto esqueleto-titulo"></span>
+          <span class="esqueleto esqueleto-linea" style="width: 35%"></span>
+        </article>
+      </div>
+    </main>
+    <!-- @parcial pie -->
+    <!-- @parcial globales -->
+    <!-- @parcial carrito -->
+    <script type="module" src="/js/tienda/paginas/catalogo.js"></script>
+  </body>
+</html>

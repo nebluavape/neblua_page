@@ -1,0 +1,77 @@
+<!-- Cabecera fija (DESIGN.md §9). Los íconos ([data-icono]) los pinta js/tienda/panel-carrito.js con icono() de
+     js/tienda/iconos.js; los botones tienen tamaño fijo y aria-label, así que no saltan ni pierden su nombre. -->
+<header class="header cabecera" data-cabecera>
+  <div class="cabecera-interior">
+    <a class="cabecera-marca" href="/" aria-label="NEBLUA VAPE, ir al inicio"
+      ><img
+        class="cabecera-logo"
+        src="/assets/marca/logo-cabecera-1x.webp"
+        srcset="/assets/marca/logo-cabecera-1x.webp 1x, /assets/marca/logo-cabecera-2x.webp 2x"
+        width="74"
+        height="48"
+        alt="NEBLUA VAPE"
+        decoding="async"
+    /></a>
+    <nav class="cabecera-nav" aria-label="Principal">
+      <a class="cabecera-enlace" href="/catalogo" data-ruta="/catalogo">Catálogo</a
+      ><a class="cabecera-enlace" href="/mayoristas" data-ruta="/mayoristas">Mayoristas</a
+      ><a class="cabecera-enlace" href="/#como-comprar">Cómo comprar</a>
+    </nav>
+    <div class="cabecera-acciones">
+      <span class="insignia-edad">18+<span class="sr-only"> Solo mayores de 18 años</span></span
+      ><a
+        class="boton boton-icono cabecera-whatsapp"
+        data-whatsapp="Hola, quiero hacer una consulta a NEBLUA VAPE."
+        hidden
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Escríbenos por WhatsApp (abre en otra pestaña)"
+        ><span data-icono="whatsapp"></span></a
+      ><button class="boton boton-icono" type="button" aria-label="Buscar" id="desktopSearch">
+        <span data-icono="buscar"></span></button
+      ><button
+        class="boton boton-icono cabecera-carrito"
+        type="button"
+        id="abrirCarrito"
+        aria-label="Abrir carrito"
+        aria-haspopup="dialog"
+        aria-controls="panelCarrito"
+        data-prueba="abrir-carrito"
+      >
+        <span data-icono="bolsa"></span
+        ><span
+          class="contador"
+          id="cartcount"
+          data-contador
+          data-prueba="contador-carrito"
+          data-vacio
+          aria-hidden="true"
+          >0</span
+        ></button
+      ><button
+        class="boton boton-icono cabecera-menu"
+        type="button"
+        id="abrirMenu"
+        aria-label="Abrir menú"
+        aria-haspopup="dialog"
+        aria-controls="menuMovil"
+      >
+        <span data-icono="menu"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<dialog class="modal menu-movil" id="menuMovil" aria-labelledby="menuMovilTitulo">
+  <div class="menu-movil-cabeza">
+    <h2 class="display-s menu-movil-titulo" id="menuMovilTitulo">Menú</h2>
+    <button class="boton boton-icono" type="button" data-cerrar-menu aria-label="Cerrar menú">
+      <span data-icono="cerrar"></span>
+    </button>
+  </div>
+  <nav class="menu-movil-nav" aria-label="Principal (móvil)">
+    <a class="menu-movil-enlace" href="/catalogo" data-ruta="/catalogo">Catálogo</a
+    ><a class="menu-movil-enlace" href="/mayoristas" data-ruta="/mayoristas">Mayoristas</a
+    ><a class="menu-movil-enlace" href="/#como-comprar">Cómo comprar</a>
+  </nav>
+  <p class="menu-movil-nota"><span class="insignia-edad">18+</span> Solo para mayores de 18 años.</p>
+</dialog>

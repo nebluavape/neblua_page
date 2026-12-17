@@ -1,0 +1,9 @@
+Fuentes autoalojadas de NEBLUA VAPE (subconjunto latino, woff2 de Google Fonts, descargadas el 2026-10-30).
+
+chakra-petch-600-latin.woff2, chakra-petch-700-latin.woff2
+  Chakra Petch, Copyright 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/Chakra-Petch.git)
+  SIL Open Font License 1.1 — https://openfontlicense.org
+
+dm-sans-variable-latin.woff2  (eje de peso variable; se usan 400, 500, 600 y 700)
+  DM Sans, Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+  SIL Open Font License 1.1 — https://openfontlicense.org

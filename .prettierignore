@@ -1,0 +1,17 @@
+node_modules/
+.netlify/
+package-lock.json
+assets/
+admin.html
+dist/
+playwright-report/
+test-results/
+# Orquestador de agy (solo local, ignorado por git; contiene el hook guard_git.py) y ajustes locales de Claude
+.orquesta/
+.claude/
+.orquesta-*
+REPORTE.json
+# GSAP autoalojado: archivos oficiales sin modificar (sha256 en js/vendor/VENDOR.md)
+js/vendor/gsap-*/
+# Caché local de la skill Impeccable
+.impeccable/

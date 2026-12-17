@@ -1,0 +1,506 @@
+/* Prototipo del hero (Fase 2, Etapa A). Tokens copiados de DESIGN.md; no es código de producción. */
+:root {
+  --noche-950: #03070d;
+  --noche-900: #050b14;
+  --noche-800: #0a1626;
+  --noche-700: #0f2034;
+  --linea: #1d3550;
+  --linea-fuerte: #2c4d70;
+  --texto: #eef6ff;
+  --texto-2: #a7bccf;
+  --hielo: #9feaff;
+  --hielo-hover: #c4f2ff;
+  --azul-hondo: #1d3dff;
+  --glow: #d73fff;
+  --sobre-hielo: #04121f;
+  --radio-s: 8px;
+  --radio-m: 14px;
+  --radio-pill: 999px;
+  --font-texto: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --display-peso: 900;
+  --display-tracking: -0.01em;
+  --hero-titulo: clamp(3.5rem, 17vw, 15.5rem);
+  --hero-alto-linea: 0.82;
+  color-scheme: dark;
+}
+:root[data-fuente='b'] {
+  --font-display: 'Chakra Petch', 'Arial Narrow', sans-serif;
+  --display-peso: 700;
+  --display-tracking: -0.035em;
+  /* "ATMÓSFERA." mide 6,01 em en Chakra Petch 700: el tamaño sale del ancho útil para no partirla nunca */
+  --hero-titulo: clamp(2.5rem, calc((100vw - 2rem) / 6.3), 11rem);
+  --hero-alto-linea: 0.9;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--noche-900);
+}
+body {
+  margin: 0;
+  background: var(--noche-900);
+  color: var(--texto);
+  font: 400 1rem/1.5 var(--font-texto);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--hielo);
+  color: var(--sobre-hielo);
+}
+a {
+  color: inherit;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+:focus-visible {
+  outline: 2px solid var(--hielo);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Cabecera */
+.cabecera {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1320px;
+  height: 72px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 40px);
+}
+.marca {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding-top: 10px;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: var(--display-peso);
+  font-size: 1.6rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.marca small {
+  font: 600 0.8rem var(--font-texto);
+  letter-spacing: 0.04em;
+  color: var(--texto-2);
+}
+.nav {
+  display: flex;
+  gap: 0.25rem;
+}
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border-radius: var(--radio-pill);
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--texto-2);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.nav a:hover {
+  color: var(--texto);
+}
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.edad {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--texto-2);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio-pill);
+  padding: 0.2rem 0.55rem;
+}
+.boton-carrito {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--linea-fuerte);
+  border-radius: var(--radio-pill);
+  background: var(--noche-800);
+  color: var(--texto);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.12s ease;
+}
+.boton-carrito:hover {
+  background: var(--noche-700);
+}
+.boton-carrito:active {
+  transform: scale(0.96);
+}
+.boton-carrito svg {
+  width: 20px;
+  height: 20px;
+}
+.contador {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--radio-pill);
+  background: var(--hielo);
+  color: var(--sobre-hielo);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(calc(100svh - 72px), 880px);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(8px, 2vw, 24px) clamp(16px, 4vw, 40px) clamp(20px, 3vw, 36px);
+}
+
+/* Neblina: franjas de luz alargadas (no manchas), solo transform y opacity en movimiento */
+.neblina {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(120% 70% at 50% 110%, var(--noche-800), var(--noche-950) 70%);
+}
+.capa {
+  position: absolute;
+  left: -30%;
+  width: 160%;
+  border-radius: 50%;
+  will-change: transform, opacity;
+}
+.capa-1 {
+  top: 30%;
+  height: 34%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--glow) 42%, transparent), transparent);
+}
+.capa-2 {
+  top: 12%;
+  height: 26%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--hielo) 16%, transparent), transparent);
+}
+.capa-3 {
+  top: 48%;
+  height: 30%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--azul-hondo) 34%, transparent), transparent);
+}
+.capa-4 {
+  top: 66%;
+  height: 22%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--glow) 26%, transparent), transparent);
+}
+.capa-5 {
+  top: 2%;
+  height: 20%;
+  left: -10%;
+  width: 120%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--azul-hondo) 22%, transparent), transparent);
+}
+/* Grano fino para que los degradados no se vean digitales (estático) */
+.neblina::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.titulo {
+  grid-row: 1;
+  grid-column: 1;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: var(--display-peso);
+  font-size: var(--hero-titulo);
+  line-height: var(--hero-alto-linea);
+  letter-spacing: var(--display-tracking);
+  text-transform: uppercase;
+  color: var(--texto);
+  text-wrap: balance;
+}
+/* La máscara de SplitText recorta por línea: se le da aire para tildes (la Ó de Chakra Petch sube ~0,2 em) */
+.titulo .linea {
+  padding-block: 0.26em 0.06em;
+  margin-block: -0.26em -0.06em;
+}
+
+/* Mientras cargan las fuentes (máx. 700 ms) el hero espera oculto; sin JS nunca se oculta. */
+.hero-espera .titulo,
+.hero-espera .dispositivo,
+.hero-espera .piso,
+.hero-espera .pie {
+  visibility: hidden;
+}
+
+.escena {
+  grid-row: 1 / 3;
+  z-index: 2;
+  grid-column: 1;
+  position: relative;
+  display: grid;
+  place-items: end center;
+  align-self: stretch;
+  pointer-events: none;
+}
+.dispositivo {
+  position: relative;
+  z-index: 2;
+  width: auto;
+  height: clamp(300px, 56svh, 560px);
+  margin-bottom: clamp(0px, 2vw, 16px);
+  filter: drop-shadow(0 28px 46px color-mix(in oklab, var(--glow) 38%, transparent));
+}
+.piso {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: min(70vw, 620px);
+  height: 90px;
+  translate: -50% 38%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--glow) 55%, transparent), transparent);
+  opacity: 0.8;
+}
+
+.pie {
+  grid-row: 3;
+  grid-column: 1;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+}
+.texto-hero {
+  max-width: 34ch;
+}
+.texto-hero p {
+  margin: 0 0 1.1rem;
+  font-size: 1.0625rem;
+  color: var(--texto-2);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* Botones: matriz default / hover / active / focus-visible / disabled / cargando */
+.boton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border: 1px solid transparent;
+  border-radius: var(--radio-pill);
+  font: 600 1rem var(--font-texto);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.12s ease;
+}
+.boton:active {
+  transform: scale(0.97);
+}
+.boton-primario {
+  background: var(--hielo);
+  color: var(--sobre-hielo);
+}
+.boton-primario:hover {
+  background: var(--hielo-hover);
+}
+.boton-secundario {
+  background: transparent;
+  border-color: var(--linea-fuerte);
+  color: var(--texto);
+}
+.boton-secundario:hover {
+  border-color: var(--texto-2);
+  background: color-mix(in oklab, var(--texto) 6%, transparent);
+}
+.boton:disabled,
+.boton[aria-disabled='true'] {
+  cursor: not-allowed;
+  background: var(--noche-700);
+  border-color: var(--linea);
+  color: color-mix(in oklab, var(--texto-2) 70%, transparent);
+  transform: none;
+}
+.boton[aria-busy='true'] {
+  color: transparent;
+  pointer-events: none;
+}
+.boton[aria-busy='true']::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--sobre-hielo);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: girar 0.7s linear infinite;
+}
+@keyframes girar {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Ficha del producto destacado: acción real en el primer pantallazo */
+.ficha {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0.25rem 1.25rem;
+  min-width: min(100%, 360px);
+  padding: 1rem 1rem 1rem 1.25rem;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-m);
+  background: color-mix(in oklab, var(--noche-900) 82%, transparent);
+  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.7);
+}
+.ficha-marca {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--texto-2);
+}
+.ficha-nombre {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-peso);
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: var(--display-tracking);
+  text-transform: uppercase;
+}
+.ficha-precio {
+  margin: 0.35rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ficha-precio span {
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--texto-2);
+}
+.ficha .boton {
+  grid-row: 2 / 4;
+  grid-column: 2;
+}
+
+/* Controles del prototipo: fuera del diseño */
+.proto {
+  position: fixed;
+  z-index: 50;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: calc(100vw - 24px);
+  padding: 8px;
+  border-radius: 10px;
+  background: #000c;
+  font:
+    500 12px/1 system-ui,
+    sans-serif;
+}
+.proto button,
+.proto a {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid #fff4;
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+.proto [aria-pressed='true'] {
+  background: #fff;
+  color: #000;
+}
+.proto[hidden] {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .nav {
+    display: none;
+  }
+  .hero {
+    min-height: auto;
+    grid-template-rows: auto auto auto;
+  }
+  .escena {
+    grid-row: 2;
+    margin-top: -0.32em;
+    font-size: var(--hero-titulo);
+  }
+  .dispositivo {
+    height: clamp(260px, 44svh, 380px);
+    margin-bottom: 8px;
+  }
+  .pie {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 1.25rem;
+    margin-top: 0.75rem;
+  }
+  .ficha {
+    min-width: 0;
+  }
+  .ctas .boton {
+    flex: 1 1 auto;
+  }
+}
+
+/* Versión reducida: la neblina queda quieta y algo más tenue que en su punto medio animado */
+@media (prefers-reduced-motion: reduce) {
+  .capa {
+    opacity: 0.75;
+  }
+}

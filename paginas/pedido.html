@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- @parcial cabeza -->
+    <link rel="stylesheet" href="/css/paginas/pedido.css" />
+    <title>Tu pedido | NEBLUA VAPE</title>
+    <meta name="description" content="Revisa tu carrito y registra tu pedido en NEBLUA VAPE. Solo mayores de 18." />
+  </head>
+  <body>
+    <!-- @parcial cabecera -->
+    <main class="pedido">
+      <header class="pedido-cabecera">
+        <h1 class="display-l" id="checkoutTitle">Tu pedido</h1>
+        <p>Completa tus datos y registra el pedido. No necesitas cuenta. El envío se paga al recibir el paquete.</p>
+      </header>
+
+      <section class="pedido-vacio" id="pedidoVacio" aria-labelledby="pedidoVacioTitulo" hidden>
+        <h2 class="display-m" id="pedidoVacioTitulo">Tu carrito está vacío.</h2>
+        <p>Elige productos desde el catálogo o desde Compra 5+.</p>
+        <a class="boton boton-primario" href="/catalogo">Ver catálogo</a>
+      </section>
+
+      <div class="aviso" id="pedidoFallo" data-tipo="error" role="alert" hidden>
+        <span data-icono="alerta"></span>
+        <p>No pudimos cargar el catálogo.</p>
+        <button class="boton boton-secundario" type="button" id="pedidoReintentar">Reintentar</button>
+      </div>
+
+      <div class="pedido-rejilla" id="pedidoRejilla" hidden>
+        <aside class="pedido-resumen" aria-label="Resumen del pedido">
+          <details id="pedidoResumen">
+            <summary>
+              <span>Resumen</span>
+              <strong class="precio" id="pedidoResumenTotal">$0</strong>
+              <span data-icono="siguiente"></span>
+            </summary>
+            <div id="checkoutOrderItems" aria-live="polite"></div>
+            <div class="pedido-total">
+              <span>Subtotal de productos</span><strong class="precio" id="checkoutOrderTotal">$0</strong>
+            </div>
+            <p class="pedido-nota">El envío no está incluido y lo paga el cliente al recibir el paquete.</p>
+            <p class="pedido-nota">
+              El pedido se registra como solicitud pendiente. No se cobra ni se verifica dinero automáticamente.
+            </p>
+            <button class="enlace boton-enlace" type="button" id="pedidoEditar">Editar carrito</button>
+          </details>
+        </aside>
+
+        <form
+          class="pedido-formulario"
+          id="checkoutForm"
+          data-prueba="form-pedido"
+          method="post"
+          autocomplete="on"
+          novalidate
+        >
+          <h2 class="display-s">¿A quién enviamos el pedido?</h2>
+          <div class="pedido-campos">
+            <div class="campo">
+              <label for="pedidoNombre">Nombre completo</label>
+              <input
+                id="pedidoNombre"
+                name="nombre"
+                type="text"
+                autocomplete="name"
+                required
+                minlength="3"
+                maxlength="90"
+                placeholder="Nombre y apellido"
+              />
+            </div>
+            <div class="campo">
+              <label for="pedidoCelular">WhatsApp de contacto</label>
+              <input
+                id="pedidoCelular"
+                name="celular"
+                type="tel"
+                autocomplete="tel"
+                inputmode="tel"
+                required
+                maxlength="22"
+                placeholder="Ej. 300 000 0000"
+                aria-describedby="ayudaCelular"
+                data-ayuda="ayudaCelular"
+              />
+              <p class="campo-ayuda" id="ayudaCelular">Celular colombiano de 10 dígitos.</p>
+            </div>
+          </div>
+          <h2 class="display-s">Dirección de entrega</h2>
+          <div class="pedido-campos">
+            <div class="campo">
+              <label for="pedidoCiudad">Ciudad o municipio</label>
+              <input
+                id="pedidoCiudad"
+                name="ciudad"
+                type="text"
+                autocomplete="address-level2"
+                required
+                minlength="2"
+                maxlength="60"
+                placeholder="Ej. Guacarí"
+              />
+            </div>
+            <div class="campo">
+              <label for="pedidoDireccion">Dirección completa</label>
+              <input
+                id="pedidoDireccion"
+                name="direccion"
+                type="text"
+                autocomplete="street-address"
+                required
+                minlength="5"
+                maxlength="160"
+                placeholder="Calle / carrera, número, casa o apartamento"
+              />
+            </div>
+            <div class="campo">
+              <label for="pedidoIndicaciones">Barrio / indicaciones (opcional)</label>
+              <input
+                id="pedidoIndicaciones"
+                name="indicaciones"
+                type="text"
+                maxlength="160"
+                placeholder="Barrio, portería, punto de referencia…"
+              />
+            </div>
+          </div>
+          <div class="pedido-casillas">
+            <div class="pedido-casilla">
+              <label>
+                <input type="checkbox" name="adulto" required />
+                <span>
+                  Declaro ser mayor de 18 años.
+                  <small>Esta declaración no sustituye la verificación de edad exigida para operar.</small>
+                </span>
+              </label>
+            </div>
+            <div class="pedido-casilla">
+              <label>
+                <input type="checkbox" name="privacidad" required />
+                <span
+                  >Autorizo el tratamiento de mis datos para gestionar esta solicitud y he leído la
+                  <a href="/privacidad">política de privacidad</a> y las
+                  <a href="/condiciones">condiciones de compra</a>.</span
+                >
+              </label>
+            </div>
+            <label style="position: absolute; left: -10000px" aria-hidden="true"
+              >No completar<input name="website" tabindex="-1" autocomplete="off"
+            /></label>
+          </div>
+          <div id="checkoutTurnstile" class="pedido-turnstile" hidden></div>
+          <div class="aviso" id="pedidoError" data-tipo="error" role="alert" hidden><p></p></div>
+          <button
+            id="checkoutSubmit"
+            data-prueba="registrar-pedido"
+            class="boton boton-primario pedido-enviar"
+            type="submit"
+            aria-describedby="checkoutStatus"
+          >
+            Registrar mi pedido
+          </button>
+          <p id="checkoutStatus" class="pedido-nota" role="status" aria-live="polite">
+            El servidor revisará precios y disponibilidad. El pago se verifica manualmente.
+          </p>
+          <p class="pedido-nota">Contiene nicotina, sustancia adictiva. Solo mayores de 18.</p>
+        </form>
+      </div>
+
+      <section
+        class="pedido-creado"
+        id="checkoutDone"
+        data-prueba="pedido-creado"
+        aria-labelledby="orderDoneTitle"
+        tabindex="-1"
+        hidden
+      >
+        <p class="pedido-creado-estado"><span data-icono="check"></span>Pedido registrado</p>
+        <div class="pedido-codigo">
+          <h1 class="display-m" id="orderDoneTitle" data-prueba="codigo-pedido">Pedido registrado</h1>
+          <button class="boton boton-secundario" type="button" id="copiarCodigo">
+            <span data-icono="copiar"></span>Copiar
+          </button>
+        </div>
+        <p id="orderDoneReserva"></p>
+        <a
+          id="orderWhatsApp"
+          data-prueba="enlace-whatsapp"
+          class="boton boton-whatsapp pedido-whatsapp"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+          ><span data-icono="whatsapp"></span>Enviar mi pedido por WhatsApp</a
+        >
+        <div id="orderWhatsAppMissing" class="aviso" data-tipo="aviso" role="status" hidden>
+          <span data-icono="alerta"></span>
+          <p>
+            <strong>WhatsApp no disponible.</strong> La tienda aún no configuró su WhatsApp. Guarda el código de tu
+            pedido.
+          </p>
+        </div>
+        <p class="pedido-nota">
+          Por WhatsApp recibirás los datos de pago. El pago es anticipado y se verifica manualmente; el envío se paga al
+          recibir.
+        </p>
+        <div id="orderDoneItems"></div>
+        <div class="pedido-total">
+          <span>Total de productos</span><strong class="precio" id="orderDoneTotal">$0</strong>
+        </div>
+        <a class="enlace pedido-seguir" href="/catalogo">Seguir viendo productos</a>
+      </section>
+    </main>
+    <!-- @parcial pie -->
+    <!-- @parcial globales -->
+    <!-- @parcial carrito -->
+    <script type="module" src="/js/tienda/paginas/pedido.js"></script>
+  </body>
+</html>

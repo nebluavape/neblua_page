@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- @parcial cabeza -->
+    <script src="/js/tienda/redireccion.js"></script>
+    <title>NEBLUA VAPE | Catálogo y Compra 5+</title>
+    <meta
+      name="description"
+      content="Catálogo de NEBLUA VAPE, referencias y solicitudes de pedido para mayores de edad. Compra 5+ por referencia, sujeto a disponibilidad y verificación manual."
+    />
+    <link rel="stylesheet" href="/css/paginas/inicio.css" />
+    <!-- LCP: la foto del hero viene en el HTML con el producto por defecto (primero de catalog-defaults con foto
+         recortada); JS la cambia con un fundido solo si el destacado real es otro. -->
+    <link rel="preload" as="image" href="/assets/productos/lost-mary-mo5000-frozen-edition.webp" fetchpriority="high" />
+    <!-- Sin modulepreload de js/motion.js ni de GSAP: con 4G lento le quitan ancho de banda a la foto (LCP +140 ms) y
+         GSAP igual llega después del respaldo de 1,5 s; js/tienda/paginas/inicio.js los pide con import(). -->
+  </head>
+  <body>
+    <!-- @parcial cabecera -->
+    <main class="inicio" id="contenido">
+      <section class="escaparate" id="inicio" aria-labelledby="hero-titulo" data-producto="mo">
+        <div class="neblina" aria-hidden="true">
+          <div class="capa capa-5"></div>
+          <div class="capa capa-2"></div>
+          <div class="capa capa-3"></div>
+          <div class="neblina-glow">
+            <div class="capa capa-1"></div>
+            <div class="capa capa-4"></div>
+          </div>
+        </div>
+        <h1 class="titulo display-xl" id="hero-titulo">Otra<br />atmósfera.</h1>
+        <div class="escena">
+          <div class="hero-velo" aria-hidden="true"></div>
+          <div class="dispositivo">
+            <img
+              class="escaparate-foto"
+              id="heroFoto"
+              src="/assets/productos/lost-mary-mo5000-frozen-edition.webp"
+              width="900"
+              height="900"
+              alt="Vapeador LOST MARY MO5000"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="piso" aria-hidden="true"></div>
+        </div>
+        <div class="pie">
+          <div class="texto-hero">
+            <p class="cuerpo-l">
+              Elige tu referencia y tu sabor, registra el pedido y ciérralo por WhatsApp. Pagas por Nequi o Bre-B; el
+              envío se paga al recibir.
+            </p>
+            <div class="ctas">
+              <a class="boton boton-primario" href="/catalogo">Ver catálogo</a>
+              <a class="boton boton-secundario" href="/mayoristas">Compra 5+ por mayor</a>
+            </div>
+            <a
+              class="enlace escaparate-instagram"
+              href="https://www.instagram.com/neblua_vape_/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram de NEBLUA VAPE, @neblua_vape_ (abre en otra pestaña)"
+              ><svg
+                class="icono"
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none" /></svg
+              >@neblua_vape_</a
+            >
+          </div>
+          <article class="ficha" id="heroFicha" aria-labelledby="heroNombre">
+            <p class="ficha-marca" id="heroMarca">LOST MARY · 5K puffs</p>
+            <h2 class="ficha-nombre display-s" id="heroNombre">
+              <a class="ficha-enlace" href="/producto/lost-mary-mo5000">MO5000</a>
+            </h2>
+            <p class="ficha-precio precio" id="heroPrecio"></p>
+            <button class="boton boton-primario" type="button" id="heroAgregar" data-prueba="agregar">Agregar</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="inicio-seccion marcas" aria-labelledby="marcas-titulo">
+        <h2 class="marcas-titulo" id="marcas-titulo">Marcas</h2>
+        <ul class="marcas-lista" id="marcasLista"></ul>
+      </section>
+
+      <section class="inicio-seccion destacados" aria-labelledby="destacados-titulo">
+        <div class="seccion-cabecera">
+          <h2 class="display-m" id="destacados-titulo">Destacados</h2>
+          <a class="enlace" href="/catalogo">Ver catálogo</a>
+        </div>
+        <div class="destacados-rejilla" id="destacadosRejilla" aria-busy="true">
+          <article class="tarjeta-producto" aria-hidden="true">
+            <span class="esqueleto esqueleto-foto"></span>
+            <span class="esqueleto esqueleto-linea esqueleto-corta"></span>
+            <span class="esqueleto esqueleto-titulo"></span>
+          </article>
+          <article class="tarjeta-producto" aria-hidden="true">
+            <span class="esqueleto esqueleto-foto"></span>
+            <span class="esqueleto esqueleto-linea esqueleto-corta"></span>
+            <span class="esqueleto esqueleto-titulo"></span>
+          </article>
+          <article class="tarjeta-producto" aria-hidden="true">
+            <span class="esqueleto esqueleto-foto"></span>
+            <span class="esqueleto esqueleto-linea esqueleto-corta"></span>
+            <span class="esqueleto esqueleto-titulo"></span>
+          </article>
+          <article class="tarjeta-producto" aria-hidden="true">
+            <span class="esqueleto esqueleto-foto"></span>
+            <span class="esqueleto esqueleto-linea esqueleto-corta"></span>
+            <span class="esqueleto esqueleto-titulo"></span>
+          </article>
+        </div>
+        <div class="aviso destacados-error" id="destacadosError" data-tipo="error" role="alert" hidden>
+          <p>No pudimos cargar el catálogo.</p>
+          <a class="boton boton-secundario" href="/catalogo">Ver catálogo</a>
+        </div>
+      </section>
+
+      <section class="inicio-seccion banner-compra5" id="bannerCompra5" aria-labelledby="banner-compra5-titulo">
+        <div class="compra5-escena" aria-hidden="true" hidden>
+          <div class="compra5-unidades" id="compra5Unidades"></div>
+        </div>
+        <div class="banner-texto">
+          <h2 class="display-m" id="banner-compra5-titulo">Compra 5+</h2>
+          <p class="cuerpo-l">5 o más de la misma referencia, sabores surtidos.</p>
+          <div class="compra5-dato" id="compra5Dato" hidden>
+            <p class="compra5-precios">
+              <span class="compra5-mayor precio" id="compra5Mayor"></span
+              ><span class="compra5-detal" id="compra5Detal"></span>
+            </p>
+            <p class="pequeno compra5-referencia" id="compra5Referencia"></p>
+          </div>
+          <a class="boton boton-secundario" href="/mayoristas">Ver precios por mayor</a>
+        </div>
+      </section>
+
+      <section class="inicio-seccion como-comprar" id="como-comprar" aria-labelledby="como-comprar-titulo">
+        <h2 class="display-m" id="como-comprar-titulo">Cómo comprar</h2>
+        <ol class="pasos">
+          <li class="paso"><span class="paso-numero" aria-hidden="true">1</span>Elige referencia, sabor y cantidad</li>
+          <li class="paso">
+            <span class="paso-numero" aria-hidden="true">2</span>Registra tu pedido: reservamos el stock
+          </li>
+          <li class="paso">
+            <span class="paso-numero" aria-hidden="true">3</span>Paga por Nequi o Bre-B por WhatsApp y recibe
+          </li>
+        </ol>
+      </section>
+    </main>
+    <dialog class="modal selector-sabor" id="selectorSabor" aria-labelledby="selectorSaborTitulo">
+      <h2 class="modal-titulo display-s" id="selectorSaborTitulo">Elige el sabor</h2>
+      <p class="pequeno" id="selectorSaborProducto"></p>
+      <div class="selector-sabor-chips" id="selectorSaborChips" role="group" aria-label="Sabores"></div>
+      <div class="modal-acciones">
+        <button class="boton boton-secundario" type="button" data-cerrar-selector>Cancelar</button>
+        <button class="boton boton-primario" type="button" id="selectorSaborAgregar">Agregar al carrito</button>
+      </div>
+    </dialog>
+    <!-- @parcial pie -->
+    <!-- @parcial globales -->
+    <!-- @parcial carrito -->
+    <script type="module" src="/js/tienda/paginas/inicio.js"></script>
+  </body>
+</html>

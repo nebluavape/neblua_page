@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- @parcial cabeza -->
+    <title>Producto | NEBLUA VAPE</title>
+    <meta
+      name="description"
+      content="Referencia de NEBLUA VAPE con sabores, precio y disponibilidad. Solo mayores de 18."
+    />
+    <link rel="stylesheet" href="/css/paginas/producto.css" />
+    <!-- La foto principal debe existir en el primer pintado para la transición desde la tarjeta (DESIGN.md §6.7) -->
+    <link rel="expect" href="#productoFoto" blocking="render" />
+    <script type="module" src="/js/tienda/transicion-foto.js" blocking="render"></script>
+  </head>
+  <body>
+    <!-- @parcial cabecera -->
+    <main class="producto-pagina" id="contenido">
+      <a class="enlace producto-volver" href="/catalogo"><span data-icono="atras"></span>Catálogo</a>
+
+      <section class="producto-no-encontrado" id="productoNoEncontrado" role="alert" hidden>
+        <h1 class="display-m">No encontramos esa referencia</h1>
+        <p>La dirección no existe o la referencia ya no está publicada.</p>
+        <a class="boton boton-primario" href="/catalogo">Ver el catálogo</a>
+      </section>
+
+      <div class="aviso producto-error" id="productoError" data-tipo="error" role="alert" hidden>
+        <p>No pudimos cargar el catálogo.</p>
+        <button class="boton boton-secundario" type="button" id="productoReintentar">Reintentar</button>
+      </div>
+
+      <article class="producto" id="producto" data-estado="cargando" aria-busy="true">
+        <div class="producto-escena">
+          <div class="neblina" aria-hidden="true">
+            <span class="capa capa-5"></span><span class="capa capa-2"></span><span class="capa capa-1"></span
+            ><span class="capa capa-3"></span><span class="capa capa-4"></span>
+          </div>
+          <div class="producto-fotos foto-doble">
+            <img
+              id="productoFoto"
+              class="producto-foto"
+              data-foto-transicion
+              alt=""
+              width="900"
+              height="900"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <img id="productoFotoCaja" class="producto-foto producto-foto-caja" alt="" width="900" height="900" />
+          </div>
+          <span class="piso" aria-hidden="true"></span>
+        </div>
+
+        <div class="interruptor-foto producto-interruptor" role="group" aria-label="Foto del producto">
+          <button type="button" data-foto="dispositivo" aria-pressed="true">Dispositivo</button>
+          <button type="button" data-foto="caja" aria-pressed="false">Caja</button>
+        </div>
+
+        <div class="producto-info">
+          <div class="producto-cargando" aria-hidden="true">
+            <span class="esqueleto esqueleto-linea"></span>
+            <span class="esqueleto esqueleto-titulo"></span>
+            <span class="esqueleto esqueleto-linea"></span>
+          </div>
+          <p class="producto-marca" id="productoMarca"></p>
+          <div class="producto-titular">
+            <h1 class="display-l producto-nombre" id="productoNombre"></h1>
+            <p class="precio producto-precio" id="productoPrecio"></p>
+          </div>
+
+          <div class="producto-campo">
+            <p class="producto-etiqueta" id="etiquetaSabor">Sabor</p>
+            <div
+              class="producto-sabores"
+              id="productoSabores"
+              role="group"
+              aria-labelledby="etiquetaSabor"
+              data-prueba="selector-sabor"
+            ></div>
+          </div>
+
+          <div class="producto-campo">
+            <p class="producto-etiqueta" id="etiquetaCantidad">Cantidad</p>
+            <div class="stepper" role="group" aria-labelledby="etiquetaCantidad" aria-describedby="productoLimite">
+              <button class="stepper-boton" type="button" aria-label="Quitar uno" data-paso="-1">
+                <span data-icono="menos"></span>
+              </button>
+              <output class="stepper-valor" id="productoCantidad" aria-live="polite">1</output>
+              <button class="stepper-boton" type="button" aria-label="Agregar uno" data-paso="1">
+                <span data-icono="mas"></span>
+              </button>
+            </div>
+            <p class="stepper-limite" id="productoLimite" data-prueba="limite-sabor" aria-live="polite">
+              Máximo 10 por sabor, sumando Compra 5+.
+            </p>
+          </div>
+
+          <button
+            class="boton boton-primario boton-ancho producto-agregar"
+            type="button"
+            id="productoAgregar"
+            data-prueba="agregar"
+            disabled
+          >
+            Agregar al carrito
+          </button>
+          <p class="producto-sin-stock" id="productoSinStock" hidden>Sin stock por ahora</p>
+
+          <p class="producto-mayor" id="productoMayor" hidden>
+            <a class="enlace" id="productoMayorEnlace" href="/mayoristas"
+              >¿5 o más? Desde <span></span> c/u en Compra 5+</a
+            >
+          </p>
+
+          <div class="producto-descripcion">
+            <p class="cuerpo-l" id="productoDescripcion" hidden></p>
+            <p class="pequeno producto-nicotina">
+              Contiene nicotina, sustancia adictiva. Solo mayores de 18. Solicitudes de pedido sujetas a disponibilidad,
+              edad y verificación manual del pago.
+            </p>
+          </div>
+
+          <div class="producto-ficha">
+            <section id="productoFicha" aria-labelledby="productoFichaTitulo" hidden>
+              <h2 class="display-s" id="productoFichaTitulo">Ficha técnica</h2>
+              <dl class="producto-ficha-lista" id="productoFichaLista"></dl>
+            </section>
+            <p class="pequeno">
+              <a class="enlace" href="/informacion-producto">Instrucciones de uso, advertencias y garantía</a>
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <div class="barra-agregar" id="barraAgregar" inert>
+        <button class="boton boton-primario boton-ancho" type="button" id="barraAgregarBoton">Agregar</button>
+      </div>
+    </main>
+    <!-- @parcial pie -->
+    <!-- @parcial globales -->
+    <!-- @parcial carrito -->
+    <script type="module" src="/js/tienda/paginas/producto.js"></script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+# Dependencias y build local
+node_modules/
+.netlify/
+.dist/
+dist/
+coverage/
+# Variables privadas, tokens y archivos locales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+# No versionar datos personales ni comprobantes
+comprobantes-privados/
+clientes-privados/
+
+# Tests E2E (Playwright)
+test-results/
+playwright-report/
+
+# Herramientas locales de agentes (no se versionan)
+.agents/
+.claude/
+.orquesta/
+skills-lock.json
+*.zip
