@@ -758,11 +758,12 @@
   }
 }
 
-/* WhatsApp flotante (DESIGN.md §9, ADR-031). Se oculta donde compite con la acción principal. */
+/* WhatsApp flotante (DESIGN.md §9, ADR-031). Se oculta donde compite con la acción principal.
+   Va a la izquierda: a la derecha lo tapa el sello de Netlify del plan gratis. */
 .whatsapp-flotante {
   position: fixed;
   z-index: 35;
-  right: max(var(--e-4), env(safe-area-inset-right, 0px));
+  left: max(var(--e-4), env(safe-area-inset-left, 0px));
   bottom: calc(var(--e-4) + env(safe-area-inset-bottom, 0px));
   width: 56px;
   height: 56px;
